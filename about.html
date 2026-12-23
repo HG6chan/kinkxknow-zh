@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html class="dark" lang="zh-CN">
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>The Manifesto | KinkXKnow</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+    <title>我们的宣言 | KinkXKnow</title>
+    <script src="vendor/tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
     <link rel="stylesheet" href="styles.css">
     <script id="tailwind-config">
@@ -20,10 +20,10 @@
                         "silver-muted": "#A8A8A8",
                     },
                     fontFamily: {
-                        "ornate": ["Cinzel Decorative", "serif"],
-                        "serif-base": ["Cinzel", "serif"],
-                        "serif-elegant": ["Playfair Display", "serif"],
-                        "sans-clean": ["Montserrat", "sans-serif"],
+                        "ornate": ["Cinzel Decorative", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "serif-base": ["Cinzel", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "serif-elegant": ["Playfair Display", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "sans-clean": ["Montserrat", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
                     }
                 },
             },
@@ -51,74 +51,75 @@
             <h2 class="text-gold-rich font-serif-base text-xl font-bold tracking-[0.3em] uppercase">Kink X Know</h2>
         </div>
         <nav class="hidden lg:flex items-center gap-12 text-[10px] font-bold tracking-[0.3em] uppercase">
-            <a class="hover:text-neon-pink transition-all" href="index.html">Home</a>
-            <a class="hover:text-neon-pink transition-all" href="calculator.html">Calculator</a>
+            <a class="hover:text-neon-pink transition-all" href="index.html">首页</a>
+            <a class="hover:text-neon-pink transition-all" href="calculator.html">性癖测评</a>
+            <a class="hover:text-neon-pink transition-all" href="understanding.html">性癖图鉴</a>
         </nav>
     </header>
 
     <main class="relative pt-52 pb-32 px-6">
         <div class="max-w-4xl mx-auto">
-            
+
             <section class="text-center mb-24">
-                <span class="text-neon-pink font-serif-base tracking-[0.6em] uppercase text-[10px] mb-4 block opacity-80">A Quiet Rebellion</span>
+                <span class="text-neon-pink font-serif-base tracking-[0.6em] uppercase text-[10px] mb-4 block opacity-80">一场安静的叛逆</span>
                 <h1 class="font-ornate text-primary text-5xl md:text-7xl font-black tracking-widest uppercase text-glow-gold mb-6">
-                    About Us
+                    关于我们
                 </h1>
             </section>
 
             <section class="space-y-12 text-center">
                 <p class="manifesto-text">
-                    Kink X Know was conceived as an act of quiet rebellion—an invitation to replace taboo with intellect, and secrecy with refinement. This is not indulgence hidden in shadows, but self-discovery elevated into an art form.
+                    Kink X Know 诞生于一次安静的叛逆——它邀请你用智识取代禁忌，用雅致取代遮遮掩掩。这不是藏在阴影里的纵情，而是将自我探索升华为一种艺术。
                 </p>
 
                 <p class="manifesto-text">
-                    Desire, when examined with precision and grace, becomes a map of the human psyche. Why, then, should we continue to avert our gaze? For how long will we pretend that our curiosities do not exist?
+                    欲望一旦被精准而优雅地审视，便会成为一张人类心灵的地图。既然如此，我们又何必继续别过头去？我们还要假装自己的好奇并不存在，假装多久？
                 </p>
 
                 <div class="section-divider"></div>
 
                 <p class="text-primary font-serif-base tracking-[0.2em] text-lg uppercase leading-loose">
-                    The time has come to crown kinks as part of our cultural language—to let them breathe in the open, unashamed, unapologetic, and undeniably human.
+                    是时候为性癖加冕，让它成为我们文化语言的一部分——让它在光天化日之下自在呼吸，不羞耻，不辩解，无可否认地属于人性。
                 </p>
 
                 <p class="manifesto-text">
-                    What pop culture once whispered, we now articulate with confidence.
+                    流行文化曾经只敢低声议论的事，如今我们坦然说出。
                 </p>
             </section>
 
             <div class="section-divider"></div>
 
             <section class="glass-card p-12 rounded-none border-x-0 border-y border-primary/20 text-center">
-                <h2 class="text-neon-pink font-serif-base text-xs tracking-[0.5em] uppercase mb-8">Anonymity First</h2>
+                <h2 class="text-neon-pink font-serif-base text-xs tracking-[0.5em] uppercase mb-8">匿名至上</h2>
                 <div class="space-y-4">
-                    <p class="text-white font-serif-base text-2xl tracking-widest uppercase">Your data is sovereign.</p>
-                    <p class="text-silver-muted tracking-[0.3em] text-[10px] uppercase">We calculate. We illuminate. We disappear.</p>
+                    <p class="text-white font-serif-base text-2xl tracking-widest uppercase">你的数据，只属于你。</p>
+                    <p class="text-silver-muted tracking-[0.3em] text-[10px] uppercase">我们计算，我们照亮，然后我们消失。</p>
                     <p class="text-silver-muted/60 font-light italic text-sm pt-4 max-w-lg mx-auto">
-                        Nothing is stored. Nothing is owned. Your truth remains yours alone—untouched, unclaimed, inviolable.
+                        什么都不存储，什么都不占有。你的真相始终只属于你自己——不被触碰、不被索取、不可侵犯。
                     </p>
                 </div>
             </section>
 
             <section class="mt-32 text-center">
                 <span class="material-symbols-outlined text-primary/20 text-6xl mb-8">fingerprint</span>
-                <h2 class="font-serif-base text-primary text-2xl tracking-[0.4em] uppercase mb-10">The Architect</h2>
-                
+                <h2 class="font-serif-base text-primary text-2xl tracking-[0.4em] uppercase mb-10">构建者</h2>
+
                 <div class="space-y-6 manifesto-text text-lg">
-                    <p>Curated, designed, and coded by <span class="text-white font-bold tracking-widest">Dibyanshu (Lucifer)</span>.</p>
+                    <p>由 <span class="text-white font-bold tracking-widest">Dibyanshu（Lucifer）</span> 策划、设计并编写代码。</p>
                     <p class="text-silver-muted">
-                        A deliberate fusion of seduction, psychology, and analytics crafted to dissolve shame and replace it with recognition.
+                        有意将诱惑、心理学与数据分析融为一体，只为消解羞耻，并以「被看见」取而代之。
                     </p>
                     <p class="text-primary uppercase tracking-[0.2em] text-sm not-italic mt-10">
-                        This is not about indulgence. It is about normalization.
+                        这不是纵欲，而是让一切回归正常。
                     </p>
                     <p class="text-white">
-                        About realizing you were never broken—only unexplored.
+                        是为了让你意识到：你从未破碎，只是尚未被探索。
                     </p>
                 </div>
 
                 <div class="mt-24 pt-12 border-t border-white/5 flex flex-col items-center">
-                    <span class="text-primary font-serif-base tracking-[0.5em] text-xs">EST. 2025</span>
-                    <span class="text-silver-muted/40 text-[9px] uppercase tracking-[0.3em] mt-2">From My Desk</span>
+                    <span class="text-primary font-serif-base tracking-[0.5em] text-xs">始于 2025</span>
+                    <span class="text-silver-muted/40 text-[9px] uppercase tracking-[0.3em] mt-2">于我的书桌</span>
                 </div>
             </section>
 
@@ -133,7 +134,7 @@
                 <span class="material-symbols-outlined text-gold-rich/30 text-xl">festival</span>
             </div>
             <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
-                Copyright - 2026 - KinkxKnow
+                版权所有 © 2026 KinkxKnow
             </p>
             <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
                 Dibyanshu | Lucifer
