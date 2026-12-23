@@ -3,7 +3,7 @@
 <html class="dark" lang="zh-CN"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>性癖图鉴 | KinkXKnow</title>
+<title data-i18n="und.title">性癖图鉴 | KinkXKnow</title>
 <script src="vendor/tailwind.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Montserrat:wght@300;400;600&amp;family=Manrope:wght@400;700&amp;family=Noto+Serif+SC:wght@400;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
@@ -76,19 +76,25 @@
 <h2 class="text-primary text-xl font-cinzel font-bold leading-tight tracking-widest uppercase golden-text-glow">KINK X KNOW</h2>
 </div>
 </div>
-<nav class="flex items-center gap-4 lg:gap-8 text-[11px] font-bold tracking-[0.25em] uppercase">
-<a class="text-white/60 hover:text-neon-pink transition-all" href="index.html">首页</a>
-<a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html">性癖测评</a>
-<a class="text-primary border-b border-primary" href="#">性癖图鉴</a>
-<a class="text-white/60 hover:text-neon-pink transition-all" href="about.html">关于</a>
+<div class="flex items-center gap-4 lg:gap-8">
+<nav class="hidden sm:flex items-center gap-4 lg:gap-8 text-[11px] font-bold tracking-[0.25em] uppercase">
+<a class="text-white/60 hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
+<a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">性癖测评</a>
+<a class="text-primary border-b border-primary" href="#" data-i18n="nav.kk">性癖图鉴</a>
+<a class="text-white/60 hover:text-neon-pink transition-all" href="about.html" data-i18n="nav.about">关于</a>
 </nav>
+<div class="lang-switch" role="group" aria-label="Language / 语言">
+<button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+<button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+</div>
+</div>
 </header>
 </div>
 </div>
 
 <div class="px-4 lg:px-40 flex justify-center pt-12 pb-4">
 <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 text-center">
-<h1 class="text-primary tracking-[0.2em] text-5xl md:text-7xl font-cinzel font-bold leading-tight px-4 golden-text-glow uppercase">
+<h1 class="text-primary tracking-[0.2em] text-5xl md:text-7xl font-cinzel font-bold leading-tight px-4 golden-text-glow uppercase" data-i18n="und.h1">
                         性癖图鉴
                     </h1>
 <div class="w-full flex justify-center items-center gap-4 mt-8">
@@ -96,7 +102,7 @@
 <span class="material-symbols-outlined text-primary text-2xl">star</span>
 <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-primary/50 to-primary"></div>
 </div>
-<p class="text-white/60 font-montserrat mt-6 text-lg tracking-widest italic">了解各种性癖，走进这个世界。</p>
+<p class="text-white/60 font-montserrat mt-6 text-lg tracking-widest italic" data-i18n="und.sub">了解各种性癖，走进这个世界。</p>
 </div>
 </div>
 
@@ -108,8 +114,8 @@
 <div class="bg-cover bg-center aspect-[3/4] transition-transform duration-500 group-hover:scale-105" data-alt="优雅的高跟鞋与腿部线条插画" style='background-color:#050a18; background-image: linear-gradient(0deg, rgba(5, 10, 24, 0.9) 0%, rgba(5, 10, 24, 0) 50%), url("images/feet_gold.png");'>
 </div>
 <div class="p-6 -mt-20 relative z-10">
-<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide">恋足（Foot Fetish）</h3>
-<p class="text-white/70 font-montserrat text-xs leading-relaxed">恋足是一种对足部产生强烈吸引的性癖。从按摩、膜拜到挠痒、吮趾，沉浸在这份「足」够迷人的癖好里，方式数之不尽。</p>
+<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide" data-i18n="und.c1.title">恋足（Foot Fetish）</h3>
+<p class="text-white/70 font-montserrat text-xs leading-relaxed" data-i18n="und.c1.desc">恋足是一种对足部产生强烈吸引的性癖。从按摩、膜拜到挠痒、吮趾，沉浸在这份「足」够迷人的癖好里，方式数之不尽。</p>
 </div>
 </div>
 
@@ -117,8 +123,8 @@
 <div class="bg-cover bg-center aspect-[3/4] transition-transform duration-500 group-hover:scale-105" data-alt="充满权威感的女性艺术肖像" style='background-image: linear-gradient(0deg, rgba(5, 10, 24, 0.9) 0%, rgba(5, 10, 24, 0) 50%), url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKDWg43kd_xSh7V0pm7PK8qCoEm76rS4c-Mw&s");'>
 </div>
 <div class="p-6 -mt-20 relative z-10">
-<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide">束缚（Bondage）</h3>
-<p class="text-white/70 font-montserrat text-xs leading-relaxed">束缚是一种通过限制伴侣行动（或自己被限制）来玩味权力关系的性癖。从丝滑的丝巾到结实的绳索，以愉悦之名把自己「绑」进去的可能无穷无尽。</p>
+<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide" data-i18n="und.c2.title">束缚（Bondage）</h3>
+<p class="text-white/70 font-montserrat text-xs leading-relaxed" data-i18n="und.c2.desc">束缚是一种通过限制伴侣行动（或自己被限制）来玩味权力关系的性癖。从丝滑的丝巾到结实的绳索，以愉悦之名把自己「绑」进去的可能无穷无尽。</p>
 
 </div>
 </div>
@@ -127,8 +133,8 @@
 <div class="bg-cover bg-center aspect-[3/4] transition-transform duration-500 group-hover:scale-105" data-alt="柔和焦点的亲密双人艺术照" style='background-image: linear-gradient(0deg, rgba(5, 10, 24, 0.9) 0%, rgba(5, 10, 24, 0) 50%), url("https://static.wixstatic.com/media/7e5434_843fa7e6a3994e12ad4adc92cfb0fbdc~mv2.jpg/v1/fill/w_600,h_800,al_c/7e5434_843fa7e6a3994e12ad4adc92cfb0fbdc~mv2.jpg");'>
 </div>
 <div class="p-6 -mt-20 relative z-10">
-<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide">支配与臣服（D/s）</h3>
-<p class="text-white/70 font-montserrat text-xs leading-relaxed">支配与臣服（Dominance and Submission，简称 D/s）是一种探索卧室权力关系的性癖。无论你是享受掌控的支配者，还是乐于听命行事的臣服者，这种性癖都能为你的亲密生活增添一个全新的刺激维度。</p>
+<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide" data-i18n="und.c3.title">支配与臣服（D/s）</h3>
+<p class="text-white/70 font-montserrat text-xs leading-relaxed" data-i18n="und.c3.desc">支配与臣服（Dominance and Submission，简称 D/s）是一种探索卧室权力关系的性癖。无论你是享受掌控的支配者，还是乐于听命行事的臣服者，这种性癖都能为你的亲密生活增添一个全新的刺激维度。</p>
 </div>
 </div>
 
@@ -136,8 +142,8 @@
 <div class="bg-cover bg-center aspect-[3/4] transition-transform duration-500 group-hover:scale-105" data-alt="暗色背景上唯美的绳缚艺术" style='background-image: linear-gradient(0deg, rgba(5, 10, 24, 0.9) 0%, rgba(5, 10, 24, 0) 50%), url("https://domzine.com/wp-content/gallery/femdom-drawings-2/femdom-drawing-16.jpg");'>
 </div>
 <div class="p-6 -mt-20 relative z-10">
-<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide">羞辱（Humiliation）</h3>
-<p class="text-white/70 font-montserrat text-xs leading-relaxed">羞辱是一种在双方同意的前提下，玩弄贬低与难堪的性癖。从言语羞辱到各种令人脸红的情境，它可以成为探索权力关系、推高彼此边界的刺激方式。</p>
+<h3 class="text-primary font-cinzel text-xl font-bold mb-2 tracking-wide" data-i18n="und.c4.title">羞辱（Humiliation）</h3>
+<p class="text-white/70 font-montserrat text-xs leading-relaxed" data-i18n="und.c4.desc">羞辱是一种在双方同意的前提下，玩弄贬低与难堪的性癖。从言语羞辱到各种令人脸红的情境，它可以成为探索权力关系、推高彼此边界的刺激方式。</p>
 
 </div>
 </div>
@@ -154,7 +160,7 @@
 <span class="material-symbols-outlined text-neon-pink/30 text-xl">self_improvement</span>
 <span class="material-symbols-outlined text-primary/30 text-xl">festival</span>
 </div>
-<p class="text-primary/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
+<p class="text-primary/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.copy">
                     版权所有 © 2026 KinkxKnow
                 </p>
 <p class="text-primary/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
@@ -165,4 +171,5 @@
 </div>
 </div>
 </div>
+<script src="i18n.js"></script>
 </body></html>

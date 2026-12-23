@@ -2,102 +2,212 @@ class StyleExplorer {
     constructor() {
         this.currentStep = 0;
         this.answers = {};
+        this.showingResults = false;
 
-        // 11 种原型：中文名 + 描述 + 理想搭配 + 安全建议
         this.styleDetails = {
             Submissive: {
-                label: '臣服者', en: 'Submissive',
-                desc: '在顺从与指引中获得安宁，你欣赏清晰的结构与规则。',
-                match: '支配者 / 主人（Dominant / Master）',
-                tips: ['明确划出边界。', '坦诚沟通。']
+                label: { zh: '臣服者', en: 'Submissive' },
+                en: 'Submissive',
+                desc: {
+                    zh: '在顺从与指引中获得安宁，你欣赏清晰的结构与规则。',
+                    en: 'You find peace in yielding to guidance and appreciate structure.'
+                },
+                match: {
+                    zh: '支配者 / 主人（Dominant / Master）',
+                    en: 'Dominant/Master'
+                },
+                tips: {
+                    zh: ['明确划出边界。', '坦诚沟通。'],
+                    en: ['Set clear boundaries.', 'Communicate openly.']
+                }
             },
             Brat: {
-                label: '叛逆型', en: 'Brat',
-                desc: '你享受带着玩心的反抗与挑逗——正是一位坚定引导者的绝佳对手。',
-                match: '管教者（Disciplinarian）',
-                tips: ['玩得开心，但尊重硬底线。', '确保双方都在积极同意。']
+                label: { zh: '叛逆型', en: 'Brat' },
+                en: 'Brat',
+                desc: {
+                    zh: '你享受带着玩心的反抗与挑逗——正是一位坚定引导者的绝佳对手。',
+                    en: 'You love playful resistance and teasing—a perfect foil for a firm leader.'
+                },
+                match: {
+                    zh: '管教者（Disciplinarian）',
+                    en: 'Disciplinarian'
+                },
+                tips: {
+                    zh: ['玩得开心，但尊重硬底线。', '确保双方都在积极同意。'],
+                    en: ['Keep it fun but respect hard limits.', 'Ensure consent is active.']
+                }
             },
             Little: {
-                label: '幼态型', en: 'Little',
-                desc: '你乐于扮演无忧无虑、被照顾的角色，渴望宠爱与保护。',
-                match: '照顾者 / 滋养者（Caretaker / Nurturer）',
-                tips: ['找一位愿意照顾你的伴侣。', '安全地探索。']
+                label: { zh: '幼态型', en: 'Little' },
+                en: 'Little',
+                desc: {
+                    zh: '你乐于扮演无忧无虑、被照顾的角色，渴望宠爱与保护。',
+                    en: 'You embrace a carefree, nurtured role, craving affection and protection.'
+                },
+                match: {
+                    zh: '照顾者 / 滋养者（Caretaker / Nurturer）',
+                    en: 'Caretaker/Nurturer'
+                },
+                tips: {
+                    zh: ['找一位愿意照顾你的伴侣。', '安全地探索。'],
+                    en: ['Find a nurturing partner.', 'Explore safely.']
+                }
             },
             Pet: {
-                label: '宠物型', en: 'Pet',
-                desc: '你在亲昵、玩耍与归属的象征中如鱼得水。',
-                match: '所有者 / 主人（Owner / Master）',
-                tips: ['享受你们的非语言默契。', '寻找一段有照护感的关系。']
+                label: { zh: '宠物型', en: 'Pet' },
+                en: 'Pet',
+                desc: {
+                    zh: '你在亲昵、玩耍与归属的象征中如鱼得水。',
+                    en: 'You thrive on affection, play, and symbols of ownership.'
+                },
+                match: {
+                    zh: '所有者 / 主人（Owner / Master）',
+                    en: 'Owner/Master'
+                },
+                tips: {
+                    zh: ['享受你们的非语言默契。', '寻找一段有照护感的关系。'],
+                    en: ['Enjoy your non-verbal cues.', 'Seek a caring dynamic.']
+                }
             },
             'Rope Bunny': {
-                label: '绳缚爱好者', en: 'Rope Bunny',
-                desc: '你痴迷于被束缚的美感与触感。',
-                match: '绳师（Rigger）',
-                tips: ['学习安全知识与神经走向。', '搭配一位熟练的绳师。']
+                label: { zh: '绳缚爱好者', en: 'Rope Bunny' },
+                en: 'Rope Bunny',
+                desc: {
+                    zh: '你痴迷于被束缚的美感与触感。',
+                    en: 'You love the art and sensation of being physically bound.'
+                },
+                match: {
+                    zh: '绳师（Rigger）',
+                    en: 'Rigger'
+                },
+                tips: {
+                    zh: ['学习安全知识与神经走向。', '搭配一位熟练的绳师。'],
+                    en: ['Learn safety and nerve awareness.', 'Pair with a skilled rigger.']
+                }
             },
             Dominant: {
-                label: '支配者', en: 'Dominant',
-                desc: '当你自信地引领、并给出清晰期待时，你最闪耀。',
-                match: '臣服者（Submissive）',
-                tips: ['倾听你的伴侣。', '在掌控与关怀之间保持平衡。']
+                label: { zh: '支配者', en: 'Dominant' },
+                en: 'Dominant',
+                desc: {
+                    zh: '当你自信地引领、并给出清晰期待时，你最闪耀。',
+                    en: 'You shine when leading with confidence and clear expectations.'
+                },
+                match: {
+                    zh: '臣服者（Submissive）',
+                    en: 'Submissive'
+                },
+                tips: {
+                    zh: ['倾听你的伴侣。', '在掌控与关怀之间保持平衡。'],
+                    en: ['Listen to your partner.', 'Balance control with care.']
+                }
             },
             Nurturer: {
-                label: '滋养者', en: 'Nurturer',
-                desc: '你以温暖、支持与情感联结去引导对方。',
-                match: '幼态型（Little）',
-                tips: ['保持耐心。', '培养深层信任。']
+                label: { zh: '滋养者', en: 'Nurturer' },
+                en: 'Nurturer',
+                desc: {
+                    zh: '你以温暖、支持与情感联结去引导对方。',
+                    en: 'You guide with warmth, support, and emotional connection.'
+                },
+                match: {
+                    zh: '幼态型（Little）',
+                    en: 'Little'
+                },
+                tips: {
+                    zh: ['保持耐心。', '培养深层信任。'],
+                    en: ['Be patient.', 'Foster deep trust.']
+                }
             },
             Master: {
-                label: '主人', en: 'Master',
-                desc: '你以权威与责任感引领，看重承诺。',
-                match: '臣服者 / 奴隶（Submissive / Slave）',
-                tips: ['清晰协商。', '建立长期稳定的结构。']
+                label: { zh: '主人', en: 'Master' },
+                en: 'Master',
+                desc: {
+                    zh: '你以权威与责任感引领，看重承诺。',
+                    en: 'You lead with authority and responsibility, valuing commitment.'
+                },
+                match: {
+                    zh: '臣服者 / 奴隶（Submissive / Slave）',
+                    en: 'Submissive/Slave'
+                },
+                tips: {
+                    zh: ['清晰协商。', '建立长期稳定的结构。'],
+                    en: ['Negotiate clearly.', 'Build long-term structure.']
+                }
             },
             Rigger: {
-                label: '绳师', en: 'Rigger',
-                desc: '你以束缚创作艺术，看重技术与手法。',
-                match: '绳缚爱好者（Rope Bunny）',
-                tips: ['细致钻研安全知识。', '练习绑缚的精准度。']
+                label: { zh: '绳师', en: 'Rigger' },
+                en: 'Rigger',
+                desc: {
+                    zh: '你以束缚创作艺术，看重技术与手法。',
+                    en: 'You create art through restraint, valuing technical skill.'
+                },
+                match: {
+                    zh: '绳缚爱好者（Rope Bunny）',
+                    en: 'Rope Bunny'
+                },
+                tips: {
+                    zh: ['细致钻研安全知识。', '练习绑缚的精准度。'],
+                    en: ['Study safety meticulously.', 'Practice precision in your ties.']
+                }
             },
             Caretaker: {
-                label: '照顾者', en: 'Caretaker',
-                desc: '你以爱意照护，把伴侣的身心安好放在中心。',
-                match: '幼态型（Little）',
-                tips: ['始终如一。', '以照护鼓励对方成长。']
+                label: { zh: '照顾者', en: 'Caretaker' },
+                en: 'Caretaker',
+                desc: {
+                    zh: '你以爱意照护，把伴侣的身心安好放在中心。',
+                    en: "You nurture with love, focusing on a partner's well-being."
+                },
+                match: {
+                    zh: '幼态型（Little）',
+                    en: 'Little'
+                },
+                tips: {
+                    zh: ['始终如一。', '以照护鼓励对方成长。'],
+                    en: ['Be consistent.', 'Encourage growth through care.']
+                }
             },
             Disciplinarian: {
-                label: '管教者', en: 'Disciplinarian',
-                desc: '你享受执行规则、给出坚定明确的管教。',
-                match: '叛逆型 / 臣服者（Brat / Submissive）',
-                tips: ['事先约定清晰规则。', '把重点放在信任与成长上。']
+                label: { zh: '管教者', en: 'Disciplinarian' },
+                en: 'Disciplinarian',
+                desc: {
+                    zh: '你享受执行规则、给出坚定明确的管教。',
+                    en: 'You enjoy enforcing rules and providing firm guidance.'
+                },
+                match: {
+                    zh: '叛逆型 / 臣服者（Brat / Submissive）',
+                    en: 'Brat/Submissive'
+                },
+                tips: {
+                    zh: ['事先约定清晰规则。', '把重点放在信任与成长上。'],
+                    en: ['Agree on clear rules.', 'Focus on trust and development.']
+                }
             }
         };
 
         this.questions = [
-            { id: 'safeword', group: '安全', text: '在任何游戏开始之前，约定好安全词（Safeword）体系有多重要？' },
-            { id: 'vulnerability', group: '安全', text: '你有多愿意向对方袒露情感上的脆弱？' },
-            { id: 'checkin', group: '安全', text: '在高强度游戏过程中，「场景状态确认（scene check-in）」有多关键？' },
-            { id: 'public_ack', group: '安全', text: '你如何看待在公开场合承认你们的关系动态？' },
-            { id: 'aftercare', group: '安全', text: '你对「善后照护（aftercare，即场景结束后的安抚照顾）」持什么态度？' },
-            { id: 'contract', group: '结构', text: '书面契约或成文规则对你有多重要？' },
-            { id: 'feedback', group: '结构', text: '你有多愿意接受对方对你行为的反馈？' },
-            { id: 'dynamic_type', group: '结构', text: '你更偏好 24/7 全天候的关系动态，还是仅在特定场景中展开的关系动态？' },
-            { id: 'autonomy', group: '结构', text: '你愿意让渡——或要求对方让渡——多少自主权？' },
-            { id: 'tasking', group: '控制', text: '你对「任务安排（Tasking，布置家务或日常任务）」感觉如何？' },
-            { id: 'humiliation', group: '控制', text: '你对羞辱或贬低（Humiliation / Degradation）的接受度如何？' },
-            { id: 'collaring', group: '控制', text: '用项圈（collaring）来象征承诺有多重要？' },
-            { id: 'findom', group: '控制', text: '你有多愿意参与金钱支配（Financial Domination）？' },
-            { id: 'ownership', group: '控制', text: '「归属 / 所有权（ownership）」这个概念对你有多重要？' },
-            { id: 'impact', group: '身体', text: '你对冲击类玩法（Impact Play，如打屁股、藤条抽打）的兴趣有多大？' },
-            { id: 'bondage', group: '身体', text: '你对束缚（Bondage，绳索、束缚具）的兴趣有多大？' },
-            { id: 'sensory_deprivation', group: '身体', text: '你对感官剥夺（Sensory Deprivation）的接受度如何？' },
-            { id: 'medical', group: '身体', text: '你对医疗主题玩法（Medical Play / Kink）感觉如何？' },
-            { id: 'temp_play', group: '身体', text: '温度玩法（Temperature Play，冷热刺激）对你有多重要？' },
-            { id: 'knife', group: '边界', text: '你有多愿意探索刀具玩法（Knife Play）？' },
-            { id: 'breath', group: '边界', text: '你对呼吸控制 / 窒息玩法（Breath Play / Choking）的接受度如何？' },
-            { id: 'scat_uro', group: '边界', text: '你对尿恋相关玩法（urophilia）感觉如何？' },
-            { id: 'blood', group: '边界', text: '你对见血玩法（Blood Play）感觉如何？' },
-            { id: 'pain_tolerance', group: '边界', text: '你如何看待不断挑战自己的疼痛耐受上限？' }
+            { id: 'safeword', group: { zh: '安全', en: 'Safety' }, text: { zh: '在任何游戏开始之前，约定好安全词（Safeword）体系有多重要？', en: 'How important is a Safeword system established before any play?' } },
+            { id: 'vulnerability', group: { zh: '安全', en: 'Safety' }, text: { zh: '你有多愿意向对方袒露情感上的脆弱？', en: 'How open are you to sharing emotional vulnerabilities?' } },
+            { id: 'checkin', group: { zh: '安全', en: 'Safety' }, text: { zh: '在高强度游戏过程中，「场景状态确认（scene check-in）」有多关键？', en: 'How crucial is a "scene check-in" mechanism during intense play?' } },
+            { id: 'public_ack', group: { zh: '安全', en: 'Safety' }, text: { zh: '你如何看待在公开场合承认你们的关系动态？', en: 'How do you feel about publicly acknowledging the dynamic?' } },
+            { id: 'aftercare', group: { zh: '安全', en: 'Safety' }, text: { zh: '你对「善后照护（aftercare，即场景结束后的安抚照顾）」持什么态度？', en: 'What is your stance on "aftercare" (nurturing after a scene)?' } },
+            { id: 'contract', group: { zh: '结构', en: 'Structure' }, text: { zh: '书面契约或成文规则对你有多重要？', en: 'How much do you value having a written contract or rules?' } },
+            { id: 'feedback', group: { zh: '结构', en: 'Structure' }, text: { zh: '你有多愿意接受对方对你行为的反馈？', en: 'How open are you to receiving feedback about your behavior?' } },
+            { id: 'dynamic_type', group: { zh: '结构', en: 'Structure' }, text: { zh: '你更偏好 24/7 全天候的关系动态，还是仅在特定场景中展开的关系动态？', en: 'Do you prefer a 24/7 dynamic or a scene-based dynamic?' } },
+            { id: 'autonomy', group: { zh: '结构', en: 'Structure' }, text: { zh: '你愿意让渡——或要求对方让渡——多少自主权？', en: 'How much autonomy are you willing to relinquish or demand?' } },
+            { id: 'tasking', group: { zh: '控制', en: 'Control' }, text: { zh: '你对「任务安排（Tasking，布置家务或日常任务）」感觉如何？', en: 'How do you feel about Tasking (assigning chores)?' } },
+            { id: 'humiliation', group: { zh: '控制', en: 'Control' }, text: { zh: '你对羞辱或贬低（Humiliation / Degradation）的接受度如何？', en: 'How open are you to Humiliation or Degradation?' } },
+            { id: 'collaring', group: { zh: '控制', en: 'Control' }, text: { zh: '用项圈（collaring）来象征承诺有多重要？', en: 'How important is the use of collaring to signify commitment?' } },
+            { id: 'findom', group: { zh: '控制', en: 'Control' }, text: { zh: '你有多愿意参与金钱支配（Financial Domination）？', en: 'How willing are you to engage in Financial Domination?' } },
+            { id: 'ownership', group: { zh: '控制', en: 'Control' }, text: { zh: '「归属 / 所有权（ownership）」这个概念对你有多重要？', en: 'How important is the concept of "ownership"?' } },
+            { id: 'impact', group: { zh: '身体', en: 'Physical' }, text: { zh: '你对冲击类玩法（Impact Play，如打屁股、藤条抽打）的兴趣有多大？', en: 'How interested are you in Impact Play (spanking, caning)?' } },
+            { id: 'bondage', group: { zh: '身体', en: 'Physical' }, text: { zh: '你对束缚（Bondage，绳索、束缚具）的兴趣有多大？', en: 'How interested are you in Bondage (rope, restraints)?' } },
+            { id: 'sensory_deprivation', group: { zh: '身体', en: 'Physical' }, text: { zh: '你对感官剥夺（Sensory Deprivation）的接受度如何？', en: 'How open are you to Sensory Deprivation?' } },
+            { id: 'medical', group: { zh: '身体', en: 'Physical' }, text: { zh: '你对医疗主题玩法（Medical Play / Kink）感觉如何？', en: 'How do you feel about Medical Play/Kink?' } },
+            { id: 'temp_play', group: { zh: '身体', en: 'Physical' }, text: { zh: '温度玩法（Temperature Play，冷热刺激）对你有多重要？', en: 'How important is Temperature Play?' } },
+            { id: 'knife', group: { zh: '边界', en: 'Edge' }, text: { zh: '你有多愿意探索刀具玩法（Knife Play）？', en: 'How open are you to exploring Knife Play?' } },
+            { id: 'breath', group: { zh: '边界', en: 'Edge' }, text: { zh: '你对呼吸控制 / 窒息玩法（Breath Play / Choking）的接受度如何？', en: 'How open are you to Breath Play/Choking?' } },
+            { id: 'scat_uro', group: { zh: '边界', en: 'Edge' }, text: { zh: '你对尿恋相关玩法（urophilia）感觉如何？', en: 'How comfortable are you with urophilic play?' } },
+            { id: 'blood', group: { zh: '边界', en: 'Edge' }, text: { zh: '你对见血玩法（Blood Play）感觉如何？', en: 'How do you feel about Blood Play?' } },
+            { id: 'pain_tolerance', group: { zh: '边界', en: 'Edge' }, text: { zh: '你如何看待不断挑战自己的疼痛耐受上限？', en: 'How do you feel about pushing Pain Tolerance?' } }
         ];
 
         this.traitWeights = {
@@ -117,21 +227,27 @@ class StyleExplorer {
         this.init();
     }
 
+    lang() { return window.KXX ? KXX.getLang() : 'zh'; }
+    ui() { const l = this.lang(); return KXX.ui[l] || KXX.ui.zh; }
+
     init() { this.renderStep(); }
 
     renderStep() {
+        if (!document.getElementById('quiz-card')) return;
+        this.showingResults = false;
+        const L = this.ui();
         const q = this.questions[this.currentStep];
         const progress = ((this.currentStep + 1) / this.questions.length) * 100;
 
-        document.getElementById('entry-count').textContent = `第 ${this.romanize(this.currentStep + 1)} 题 / 共 ${this.romanize(this.questions.length)} 题`;
-        document.getElementById('progress-text').textContent = `已完成 ${Math.round(progress)}%`;
+        document.getElementById('entry-count').textContent = L.entry(this.romanize(this.currentStep + 1), this.romanize(this.questions.length));
+        document.getElementById('progress-text').textContent = L.progress(Math.round(progress));
         document.getElementById('progress-bar').style.width = `${progress}%`;
-        document.getElementById('q-category').textContent = q.group;
-        document.getElementById('q-text').textContent = q.text;
+        document.getElementById('q-category').textContent = q.group[this.lang()];
+        document.getElementById('q-text').textContent = q.text[this.lang()];
 
         const nextBtn = document.getElementById('next-btn');
         if (nextBtn) {
-            nextBtn.textContent = this.currentStep === this.questions.length - 1 ? '查看结果' : '下一题';
+            nextBtn.textContent = this.currentStep === this.questions.length - 1 ? L.view : L.next;
         }
 
         const container = document.getElementById('scale-container');
@@ -153,7 +269,7 @@ class StyleExplorer {
 
     nextStep() {
         if (this.answers[this.questions[this.currentStep].id] === undefined) {
-            alert("这道题还没有作答。");
+            alert(this.ui().incomplete);
             return;
         }
         if (this.currentStep < this.questions.length - 1) {
@@ -166,45 +282,68 @@ class StyleExplorer {
 
     prevStep() { if (this.currentStep > 0) { this.currentStep--; this.renderStep(); } }
 
-    showResults() {
+    // 语言切换后刷新当前视图：做题中重绘当前题，结果页重绘结果（不重放彩带）
+    refreshLanguage() {
+        if (this.showingResults) {
+            this.showResults(false);
+        } else {
+            this.renderStep();
+        }
+    }
+
+    showResults(celebrate = true) {
+        this.showingResults = true;
+        const lang = this.lang();
+        const L = this.ui();
         const scores = this.calculateScores();
         const sortedStyles = Object.entries(scores).sort((a, b) => b[1] - a[1]);
         const topStyle = sortedStyles[0][0];
         const details = this.styleDetails[topStyle];
 
-        confetti({ particleCount: 400, spread: 100, origin: { y: 0.6 }, colors: ['#D4AF37', '#FF1493'] });
+        if (celebrate) {
+            confetti({ particleCount: 400, spread: 100, origin: { y: 0.6 }, colors: ['#D4AF37', '#FF1493'] });
+        }
 
+        const subtitle = lang === 'zh'
+            ? `<p class="text-primary/60 text-sm tracking-[0.4em] uppercase">${details.en}</p>`
+            : '';
+
+        const quoteOpen = lang === 'zh' ? '「' : '“';
+        const quoteClose = lang === 'zh' ? '」' : '”';
         const card = document.getElementById('quiz-card');
         card.innerHTML = `
             <div class="flex flex-col items-center text-center gap-6 fade-in">
-                <span class="text-neon-pink text-[12px] font-bold tracking-[0.5em] uppercase">启示</span>
+                <span class="text-neon-pink text-[12px] font-bold tracking-[0.5em] uppercase">${L.reveal}</span>
                 <h1 class="font-serif-base text-4xl md:text-6xl text-primary font-bold tracking-widest uppercase mb-2">
-                    ${details.label}
+                    ${details.label[lang]}
                 </h1>
-                <p class="text-primary/60 text-sm tracking-[0.4em] uppercase">${details.en}</p>
-                <p class="text-white/80 text-lg md:text-xl font-light italic max-w-2xl">「${details.desc}」</p>
+                ${subtitle}
+                <p class="text-white/80 text-lg md:text-xl font-light italic max-w-2xl">${quoteOpen}${details.desc[lang]}${quoteClose}</p>
 
                 <div class="w-full grid md:grid-cols-2 gap-8 my-10 text-left">
                     <div class="p-6 rounded border border-primary/20 bg-primary/5">
-                        <h4 class="text-primary font-bold uppercase tracking-widest text-xs mb-3">理想关系搭配</h4>
-                        <p class="text-white font-medium">${details.match}</p>
+                        <h4 class="text-primary font-bold uppercase tracking-widest text-xs mb-3">${L.ideal}</h4>
+                        <p class="text-white font-medium">${details.match[lang]}</p>
                     </div>
                     <div class="p-6 rounded border border-neon-pink/20 bg-neon-pink/5">
-                        <h4 class="text-neon-pink font-bold uppercase tracking-widest text-xs mb-3">安全指引</h4>
+                        <h4 class="text-neon-pink font-bold uppercase tracking-widest text-xs mb-3">${L.guidance}</h4>
                         <ul class="text-white/70 text-sm space-y-2">
-                            ${details.tips.map(tip => `<li>• ${tip}</li>`).join('')}
+                            ${details.tips[lang].map(tip => `<li>• ${tip}</li>`).join('')}
                         </ul>
                     </div>
                 </div>
 
                 <div class="w-full space-y-4">
-                    <h4 class="text-white/30 font-bold uppercase tracking-[0.3em] text-[10px] mb-6">原型共鸣度</h4>
+                    <h4 class="text-white/30 font-bold uppercase tracking-[0.3em] text-[10px] mb-6">${L.resonance}</h4>
                     ${sortedStyles.slice(0, 5).map(([style, score]) => {
                         const d = this.styleDetails[style];
+                        const name = lang === 'zh'
+                            ? `${d.label.zh} <span class="text-white/30">${d.en}</span>`
+                            : `${d.label.en}`;
                         return `
                         <div class="space-y-2">
                             <div class="flex justify-between text-[10px] uppercase font-bold tracking-widest">
-                                <span class="text-white/60">${d.label} <span class="text-white/30">${d.en}</span></span>
+                                <span class="text-white/60">${name}</span>
                                 <span class="text-primary">${Math.max(0, Math.round(score))}%</span>
                             </div>
                             <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
@@ -216,10 +355,10 @@ class StyleExplorer {
                 </div>
 
                 <button onclick="window.location.href='calculator.html'" class="mt-6 px-10 py-3 border border-white/20 text-white/60 text-[10px] font-bold uppercase tracking-[0.2em] hover:border-primary hover:text-primary transition-all">
-                    重新测评
+                    ${L.retake}
                 </button>
                 <button onclick="window.location.href='index.html'" class="mt-4 px-12 py-4 border border-primary text-primary font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-primary hover:text-background-dark transition-all">
-                    返回首页
+                    ${L.backHome}
                 </button>
             </div>
         `;
