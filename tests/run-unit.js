@@ -477,6 +477,22 @@ ok('exportAll/importAll 往返，格式错误抛错', () => {
   S.clearAll();
 });
 
+ok('存储读取形状校验：非数组/非对象/混杂条目回退安全默认值', () => {
+  S.clearAll();
+  S.write(S.KEYS.SNAPS, 'oops');
+  assert.deepStrictEqual(S.read(S.KEYS.SNAPS, ['fallback']), ['fallback']);
+  S.write(S.KEYS.SNAPS, [null, 1, 'x', { id: 'ok', name: 'n', ts: 1, prefs: {} }, ['arr']]);
+  assert.deepStrictEqual(S.read(S.KEYS.SNAPS, []).map(s => s.id), ['ok']);
+  S.write(S.KEYS.HISTORY, [1, 2]);
+  assert.strictEqual(S.read(S.KEYS.HISTORY, null), null);
+  S.write(S.KEYS.PREFS, 'bad');
+  assert.strictEqual(S.read(S.KEYS.PREFS, null), null);
+  // 形状不安全时 normalized 仍回退默认档
+  const p = R.normalizePrefs(data, S.read(S.KEYS.PREFS, null));
+  assert.strictEqual(p.preset, 'classic');
+  S.clearAll();
+});
+
 console.log('\n----------------------------------------');
 console.log(`通过 ${passed} 项` + (process.exitCode ? '（存在失败）' : '，全部通过'));
 process.exit(process.exitCode || 0);

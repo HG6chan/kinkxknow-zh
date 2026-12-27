@@ -721,6 +721,68 @@ async function main() {
     })()`));
     check('关于页桌面无重叠', (await overlapReport('.lang-switch button, header nav a')) === '');
 
+    /* ================= 8b. 健壮性：损坏数据 / XSS / 跨档位 / 离线图标 ================= */
+    console.log('\n[8b] 健壮性');
+    await goto('index.html');
+    await sleep(400);
+    check('首页 6 卡使用内联 SVG 图标，不再出现图标连字文字', await evaluate(`['calc','checklist','compare','glossary','past','about'].every(function(k){ return !!document.querySelector('#card-' + k + ' svg'); }) && document.body.textContent.indexOf('calculate') < 0 && document.body.textContent.indexOf('compare_arrows') < 0 && document.body.textContent.indexOf('auto_awesome') < 0`));
+
+    // 恶意昵称/备注不会执行脚本
+    await goto('kinklist.html');
+    await waitFor(`window.checklistUI && document.querySelectorAll('#cat-list [data-cat]').length > 0`, 10000, '清单页初始化');
+    const xssNick = '<img src=x onerror="window.__xss=1">';
+    const xssMemo = '<script>window.__xss=2</script><svg onload=window.__xss=3>';
+    await evaluate(`(function(){ var n=document.getElementById('nickname-input'); n.value=${JSON.stringify(xssNick)}; n.dispatchEvent(new Event('input',{bubbles:true})); var s=document.getElementById('memo-safeword'); s.value=${JSON.stringify(xssMemo)}; s.dispatchEvent(new Event('input',{bubbles:true})); document.getElementById('btn-share').click(); })()`);
+    await sleep(400);
+    check('昵称/备注里的 HTML 不执行（清单页与分享码面板）', await evaluate(`window.__xss === undefined && checklistUI.prefs.nickname === ${JSON.stringify(xssNick)} && checklistUI.prefs.memo.safeword === ${JSON.stringify(xssMemo)} && !document.querySelector('main img[src="x"]')`));
+
+    // 损坏的 localStorage 不导致页面崩溃
+    await goto('past.html');
+    await evaluate(`localStorage.setItem('kxx_prefs_v1','{bad json'); localStorage.setItem('kxx_history_v1','null'); localStorage.setItem('kxx_snaps_v1','"oops"'); localStorage.setItem('kxx_draft_v1','{"mode":"weird","currentStep":-5,"answers":"no"}'); location.reload();`);
+    await sleep(900);
+    check('损坏的本地数据：历史档案页不崩溃并显示空态', await evaluate(`!!window.historyUI && !document.getElementById('quiz-empty').classList.contains('hidden') && !document.getElementById('snap-empty').classList.contains('hidden')`));
+    await goto('compare.html');
+    await sleep(500);
+    check('损坏的本地数据：对比页仍可初始化（快照列表回退为空）', await evaluate(`!!window.compareUI && document.getElementById('a-source').options.length === 2`));
+    await goto('kinklist.html');
+    await sleep(500);
+    check('损坏的本地数据：清单页回退默认经典档（29 类，纯 tier3 分类不显示）', await evaluate(`!!window.checklistUI && checklistUI.prefs.preset === 'classic' && document.querySelectorAll('#cat-list [data-cat]').length === 29 && !document.getElementById('cat-electricity') && !document.getElementById('cat-edge')`));
+    await goto('calculator.html');
+    await sleep(500);
+    check('损坏的本地数据：测评页回到经典第 1 题', await evaluate(`!!window.styleExplorer && styleExplorer.mode === 'classic' && styleExplorer.currentStep === 0 && document.getElementById('q-text').textContent.length > 0`));
+
+    // 跨档位对比：一方精简 61、一方完整 445
+    await goto('kinklist.html');
+    await waitFor(`window.checklistUI && document.querySelectorAll('#cat-list [data-cat]').length > 0`, 10000, '清单页重建');
+    const crossSetup = await evaluate(`(function(){
+      var d = checklistUI.data, p = checklistUI.prefs;
+      p.answers = {}; p.cat = {}; p.nickname = ''; p.preset = 'quick'; p.enabledCats = KXXRules.defaultEnabledCats(d);
+      var t1 = d.items.filter(function(i){ return i.tier === 1 && d.categoryById[i.catId].fields.length !== 2; });
+      var a = t1[0], b = t1[1];
+      KXXRules.setItemField(d, p, a, 0, 5); KXXRules.setItemField(d, p, b, 0, 5);
+      checklistUI.savePrefs();
+      var B = KXXRules.normalizePrefs(d, { preset: 'deep' });
+      KXXRules.setItemField(d, B, a, 0, 5); KXXRules.setItemField(d, B, b, 0, 1);
+      B.nickname = 'DeepPartner';
+      return { code: KXXRules.encodePrefs(d, B, {}), total: KXXRules.countStats(d, p).total };
+    })()`);
+    await cdp.send('Page.navigate', { url: BASE + '/compare.html#b=' + encodeURIComponent(crossSetup.code) });
+    await sleep(700);
+    await waitFor(`window.compareUI && compareUI.result`, 10000, '跨档位对比结果');
+    check('跨档位对比（精简 61 vs 完整 445）：档位外条目按未填，契合率 50%', await evaluate(`(function(){ var c = compareUI.result.counts; return ${crossSetup.total} === 61 && c.match === 1 && c.conflict === 1 && c.unanswered === 61 - 2 + (445 - 61) && compareUI.result.matchRate === 50; })()`), await evaluate(`JSON.stringify(compareUI.result.counts) + '|' + compareUI.result.matchRate`));
+
+    // 全页面手机视口无横向溢出
+    await setViewport(390, 844);
+    const mobileOverflow = [];
+    for (const pg of ['index.html', 'calculator.html', 'kinklist.html', 'compare.html', 'past.html', 'understanding.html', 'about.html']) {
+      await goto(pg);
+      await sleep(400);
+      const ok = await evaluate(`document.documentElement.scrollWidth <= window.innerWidth + 1`);
+      if (!ok) mobileOverflow.push(pg);
+    }
+    check('全部 7 个页面在 390px 手机视口均无横向溢出', mobileOverflow.length === 0, mobileOverflow.join(','));
+    await setViewport(1440, 900);
+
     // 网络请求断言
     const extReqs = requests.filter(r => !r.url.startsWith(BASE + '/') && !r.url.startsWith('data:') && !r.url.startsWith('blob:') && r.url !== 'about:blank');
     const badExt = extReqs.filter(r => !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.url));

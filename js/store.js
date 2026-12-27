@@ -20,12 +20,26 @@
     } catch (e) { return false; }
   })();
 
-  function read(key, fallback) {
+  function readStored(key) {
     try {
       var raw = persistent ? root.localStorage.getItem(PREFIX + key) : mem[key];
-      if (raw == null) return fallback;
+      if (raw == null) return undefined;
       return JSON.parse(raw);
-    } catch (e) { return fallback; }
+    } catch (e) { return undefined; }
+  }
+
+  function read(key, fallback) {
+    var val = readStored(key);
+    if (val === undefined) return fallback;
+    // 形状校验：期望数组时只接受对象数组，期望对象（fallback=null）时只接受普通对象，防止损坏数据让页面崩溃
+    if (Array.isArray(fallback)) {
+      if (!Array.isArray(val)) return fallback;
+      return val.filter(function (x) { return x && typeof x === 'object' && !Array.isArray(x); });
+    }
+    if (fallback === null) {
+      return (val && typeof val === 'object' && !Array.isArray(val)) ? val : fallback;
+    }
+    return val;
   }
 
   function write(key, val) {
@@ -52,8 +66,8 @@
   function exportAll() {
     var out = { app: 'KinkXKnow', schema: 1, exportedAt: new Date().toISOString(), data: {} };
     Object.keys(KEYS).forEach(function (k) {
-      var v = read(KEYS[k], null);
-      if (v !== null) out.data[KEYS[k]] = v;
+      var v = readStored(KEYS[k]);
+      if (v !== undefined && v !== null) out.data[KEYS[k]] = v;
     });
     return out;
   }
