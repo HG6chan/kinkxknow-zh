@@ -1,137 +1,123 @@
 <div align="center">
 
-# KINK X KNOW
-### *An Interactive Exploration of Sacred Desires & Lifestyle Archetypes*
+<img src="images/kinkxknow.png" width="360" alt="KinkXKnow">
 
-[![Live Application](https://img.shields.io/badge/Live_App-KinkXKnow-FF1493?style=for-the-badge&logo=vercel)](https://kinkxknow.vercel.app)
-[![Tech Stack](https://img.shields.io/badge/Tech_Stack-HTML5_|_Tailwind_|_ES6-D4AF37?style=for-the-badge)](#-tech-stack--design-system)
-[![License: MIT](https://img.shields.io/badge/License-MIT-002366.svg?style=for-the-badge)](LICENSE)
+# KINK X KNOW · Chinese Edition (with Fusion Extensions)
 
-An immersive, privacy-focused web platform designed to facilitate self-discovery, boundary awareness, and educational exploration of power dynamics, BDSM archetypes, and interpersonal dynamics.
+**72-question archetype quiz (24 classic + 48 deep) · 11 archetypes · 31 categories / 445 bilingual checklist items · two-player compare · pure front-end · offline-capable**
 
-<br />
-
-<table align="center">
-    <thead>
-        <tr>
-            <th>Module</th>
-            <th>Description</th>
-            <th>Primary Feature</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><b>Kink Calculator</b></td>
-            <td>24-Entry Archetype Assessment</td>
-            <td>Weighted scoring over 11 BDSM roles</td>
-        </tr>
-        <tr>
-            <td><b>Understanding Kinks</b></td>
-            <td>Educational Knowledge Base</td>
-            <td>Visual taxonomy & safety insights</td>
-        </tr>
-        <tr>
-            <td><b>Past Results</b></td>
-            <td>Session Archives</td>
-            <td>Local reflection & preference logging</td>
-        </tr>
-    </tbody>
-</table>
+[中文 README](README.md) · [Upstream original](https://github.com/dkconnect/kinkxknow) · [Live demo](https://kinkxknow.vercel.app)
 
 </div>
 
 ---
 
-## Overview
+> ### This is NOT the official version
+>
+> This is an unofficial Chinese-localized and extended fork of [dkconnect/kinkxknow](https://github.com/dkconnect/kinkxknow) by **Dibyanshu Kumar "Lucifer"**. Upstream code and assets remain the property of the original author. The extension borrows **interaction ideas** from [sm-contract](https://github.com/SCLeoX/sm-contract) and [kinklist](https://github.com/adhesivecheese/kinklist); none of their code or question/checklist text is copied. See [Sources & Licensing](#sources--licensing).
 
-**KinkXKnow** combines modern web design with structured psychometric modeling to help users explore their personal preferences, relationship dynamics, and safety protocols. Built around a dark, luxury-glassmorphism aesthetic (**Royal Dark, Gold Rich, and Neon Pink**), the application offers an inviting space for consensual self-exploration.
-
-Unlike standard questionnaires, the core engine measures nuanced responses across **five core categories** to calculate real-time archetype resonance, ideal partner dynamics, and practical relationship guidance.
-
----
-
-## Features & Architecture
-
-### 1. Archetype Assessment Engine (`StyleExplorer`)
-* **24-Entry Evaluation Matrix:** Assesses preferences across 5 distinct domains:
-  * **Safety:** Safewords, vulnerability, scene check-ins, public dynamics, and aftercare.
-  * **Structure:** Written contracts, feedback loops, 24/7 vs. scene dynamics, and autonomy.
-  * **Control:** Tasking, degradation, collaring, financial dynamics, and ownership concepts.
-  * **Physical:** Impact play, bondage, sensory deprivation, medical kink, and temperature play.
-  * **Edge:** Edge boundaries, breath control, urophilia, blood play, and pain tolerance.
-* **11-Archetype Resonance Scoring:** Dynamically evaluates candidate weight vectors for:
-  > *Submissive, Brat, Little, Pet, Rope Bunny, Dominant, Nurturer, Master, Rigger, Caretaker, Disciplinarian*
-* **Detailed Revelation Breakdown:** Displays primary archetype match, ideal dynamic pairing, tailored safety tips, and relative resonance percentages across secondary archetypes.
-* **Confetti Celebration:** Integrated `canvas-confetti` trigger on assessment completion.
-
-### 2. Educational & Exploration Hub
-* **Curated Knowledge Base:** Highlighting foundational concepts including Bondage, Dominance & Submission, Foot Worship, and Consensual Humiliation.
-* **Safety First Philosophy:** Promotes active consent, Risk-Aware Consensual Kink (RACK), and Safe, Sane, and Consensual (SSC) principles throughout the user experience.
-
-### 3. Luxury Glassmorphism Interface
-* Custom Tailwind styling using backdrop blurs (`backdrop-blur-md`), gold-neon text glows, and responsive cards.
-* Pixel-perfect typography using *Cinzel Decorative*, *Playfair Display*, and *Space Grotesk*.
+> ### Content notice
+>
+> This project discusses BDSM, power exchange and sexual preferences. **Adults 18+ only.** It is for self-reflection and education, not medical, psychological or relationship advice. Any practice must be built on **informed consent, safewords and thorough communication**.
 
 ---
 
-## How the Scoring Engine Works
+## What it is
 
-The calculation engine evaluates candidate answers against a weighted matrix ($\mathbf{W}$) mapping user input values ($a_q \in [0, 10]$) to specific archetypes:
+A pure front-end BDSM self-assessment web app, expanded from "24 questions + glossary" into six modules:
 
-$$S_{\text{style}} = \frac{\sum_{q \in Q} (a_q \cdot w_{q, \text{style}})}{\sum_{q \in Q} (|w_{q, \text{style}}| \cdot 10)} \times 100$$
+| Module | Page | What it does |
+|---|---|---|
+| **Home** | `index.html` | Six feature cards, all with local images |
+| **Archetype quiz** | `calculator.html` | Classic 24 questions (same scoring matrix as upstream) + Deep 72 questions (24 classic + 48 new, 5 dimensions × 11 archetypes). Auto-saved draft, resume bar, in-place retake |
+| **Preference checklist** | `kinklist.html` | 31 categories, 445 bilingual items, six preference levels, category-level baseline with per-item override, search / filter / collapse-expand, custom category selection, notes & safeword, share code, snapshots, PNG long-image export |
+| **Two-player compare** | `compare.html` | Paste each other's share code and get a local report: red-line conflicts / negotiable / mutual match / not interested / unanswered, cross-pairing for two-field items, archetype pairing hint, PNG report export |
+| **Glossary** | `understanding.html` | The 4 original explainer cards + a 445-entry searchable glossary (filter by category, click to jump to the checklist item) |
+| **History & backup** | `past.html` | Quiz history (last 20, with mode badges and expandable answers), snapshot management (restore / rename / send to compare / delete), JSON backup export & import, clear local data |
+| **About** | `about.html` | Manifesto, privacy notes, fusion notes, links to four repositories |
 
-where $w_{q, \text{style}}$ represents the positive or negative weight assigned to question $q$ for a given archetype. This guarantees that resistance traits (e.g., high autonomy demand for submissive roles) accurately scale the resulting percentage output.
+Dimensions: **Safety / Structure / Control / Physical / Edge**. Archetypes: **Submissive, Brat, Little, Pet, Rope Bunny, Dominant, Nurturer, Master, Rigger, Caretaker, Disciplinarian**.
 
----
-
-## Tech Stack & Design System
-
-* **Frontend Framework:** Vanilla JS (ES6 Classes), HTML5
-* **Styling & Design System:**
-  * **Tailwind CSS** (Custom theme configuration)
-  * Custom Glassmorphism UI Components
-* **Fonts:** `Cinzel Decorative`, `Cinzel`, `Playfair Display`, `Space Grotesk`, `Montserrat`
-* **Icons:** Google Material Symbols Outlined
-* **Libraries:** `canvas-confetti`
+Everything runs in your browser's memory and `localStorage` — **no backend, no uploads**.
 
 ---
 
-## Running Locally
+## Quick start
 
-No complex node dependencies or bundlers required—just standard web technology.
+### Windows (recommended)
+
+Double-click **`启动.bat`**. A console window opens, prints the address and launches your browser.
+
+- The server runs in that console: **close the window and it stops**, no leftover process, no background service, no auto-start entry.
+- Binds `127.0.0.1` only; tries ports 8911–8920 and picks the first free one.
+- Run `powershell -ExecutionPolicy Bypass -File serve.ps1 -NoBrowser` to skip opening the browser.
+
+### Other platforms
+
+Any static server works:
 
 ```
-1. Clone the repository:
-   git clone [https://github.com/dkconnect/kinkxknow.git](https://github.com/dkconnect/kinkxknow.git)
-   cd kinkxknow
-
-2. Serve the application: Launch using any static web server (e.g., Python's HTTP server): python -m http.server 8000
-
-3. Access in browser:
-   Open http://localhost:8000 in your web browser.
-```
-
-## Repository Structure
-```
-.
-├── index.html          # Main landing page & gateway menu
-├── calculator.html     # Interactive 24-entry survey UI
-├── understanding.html  # Educational knowledge base & kink guide
-├── past.html           # Historical result archives
-├── about.html          # Project ethos & background information
-├── styles.css          # Custom utility styles & neon-glow overlays
-└── script.js           # Core StyleExplorer class, questionnaire & scoring engine
+python -m http.server 8000
+# open http://localhost:8000
 ```
 
 ---
 
-## Disclaimer
-KinkXKnow is created for educational, self-exploration, and entertainment purposes only. It does not constitute medical, psychological, or professional relationship counseling.
+## What was added on top of upstream
 
-BDSM and alternative dynamics depend strictly on active consent, clear communication, and safe practices. Always establish firm boundaries, safewords, and mutual understanding with your partner prior to engaging in play.
+### From sm-contract (interaction ideas only)
+
+- **Category baseline + item inheritance**: set a whole-category attitude (e.g. "hard limit" for the whole category); unset items inherit it, and a hard-limit category collapses until you expand it and override individual items.
+- **Two perspectives**: two-field items (e.g. as Dominant / as Submissive, giving / receiving) are answered separately.
+- **Share code**: `KXX1:` prefix + deflate + base64url. Memo, nickname and archetype are excluded by default and opt-in.
+- **Two-player compare** in the browser.
+
+### From kinklist (product patterns only)
+
+- **Six preference levels**: 5 Love `#FF1493` / 4 Like `#D4AF37` / 3 Neutral `#8A8FA3` / 2 Maybe `#7B68EE` / 1 Hard limit `#E5484D` / 0 Unset `#343B4D`.
+- **Bilingual UI**: `中文 | EN` switch on every page, remembered in `localStorage`.
+- **Long-image export**: Canvas-rendered PNG (black-gold multi-column checklist / sectioned compare report), downloaded directly — **no image host, no upload**.
+
+### Question banks (all independently written)
+
+| Bank | Size |
+|---|---|
+| Quiz | 24 classic (upstream, unchanged) + 48 deep extension = **72**; deep groups: Safety 8 / Structure 10 / Control 10 / Physical 14 / Edge 6 |
+| Checklist | **31 categories, 445 items** (bilingual), tiers 61 / 238 / 146 → presets Quick 61, Classic 299, Full 445 |
+
+Heavy or extreme items (breath play, blood, piercing, electricity, body modification, etc.) are only marked with an intensity level and safety notice; the project contains **no how-to instructions**.
 
 ---
 
-<div align="center">
+## Privacy
 
-**Created by Dibyanshu Kumar (Lucifer)**
+All data lives in your browser's `localStorage` keys (`kxx_prefs_v1`, `kxx_history_v1`, `kxx_snaps_v1`, `kxx_draft_v1`, `kxx_compare_a_v1`, `kxx_lang`). Share codes, PNG export and JSON backup import/export are processed locally. Nothing is sent to any server or image host.
+
+---
+
+## Tests
+
+Three dependency-free test suites ship with the repo:
+
+```
+node tests/run-unit.js       # 33 checks: data integrity, rules, codec, export, stats
+node tests/check-static.js   # 18 checks: static checks, dead links, privacy/upload assertions
+node tests/e2e-browser.js    # 98 checks: headless Edge via CDP, real-browser end-to-end (screenshots)
+```
+
+The E2E suite starts a local static server, drives headless Edge through all pages (quiz 24/72, draft resume, checklist, compare, history, glossary, about), asserts **zero external upload requests and zero uncaught JS errors**, and writes screenshots to `tests/screenshots/` (git-ignored).
+
+---
+
+## Sources & Licensing
+
+- Upstream: [dkconnect/kinkxknow](https://github.com/dkconnect/kinkxknow) by **Dibyanshu Kumar (Lucifer)**
+- Inspiration only: [SCLeoX/sm-contract](https://github.com/SCLeoX/sm-contract) (AGPL-3.0) and [adhesivecheese/kinklist](https://github.com/adhesivecheese/kinklist) — no code, translation or question text copied
+- New quiz questions, checklist items and UI copy are original bilingual content created for this edition
+- Unofficial Chinese edition maintained by [@HG6chan](https://github.com/HG6chan), not reviewed or endorsed by the original author
+- Upstream ships no `LICENSE` file (its README says MIT), so this repo declares no separate license; upstream code and assets belong to the original author
+- Non-commercial use only. If the original author objects, please open an issue and it will be taken down immediately
+
+## Acknowledgements
+
+Thanks to **Dibyanshu Kumar (Lucifer)** for creating KinkXKnow and open-sourcing it, and to **SCLeoX** (sm-contract) and **adhesivecheese** (kinklist) for their ideas on negotiation and checklist interaction that inspired this fusion.

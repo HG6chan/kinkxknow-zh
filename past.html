@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title data-i18n="past.title">历史档案 | KinkXKnow</title>
+    <script src="vendor/tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Space+Grotesk:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#D4AF37",
+                        "background-dark": "#050a14",
+                        "neon-pink": "#FF1493",
+                        "gold-glow": "#F4D06F",
+                    },
+                    fontFamily: {
+                        "serif-base": ["Cinzel", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "display": ["Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-dark text-white min-h-screen neon-line-bg overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-primary/10 bg-background-dark/90">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="images/kinkxknow.png" alt="KinkXKnow" class="h-8 w-8 md:h-9 md:w-9 object-contain"/>
+                <h2 class="text-primary font-serif-base text-base md:text-xl font-bold tracking-[0.25em] uppercase">Kink X Know</h2>
+            </a>
+            <div class="lang-switch" role="group" aria-label="Language / 语言">
+                <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+        <nav class="max-w-7xl mx-auto px-4 md:px-10 pb-2 flex items-center gap-5 md:gap-8 overflow-x-auto whitespace-nowrap text-[10px] font-bold tracking-[0.22em] uppercase kxx-nav">
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">原型测评</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="kinklist.html" data-i18n="nav.checklist">偏好清单</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="compare.html" data-i18n="nav.compare">双人对比</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
+            <a class="text-primary border-b border-primary pb-1" href="past.html" data-i18n="nav.past">历史档案</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="about.html" data-i18n="nav.about">关于</a>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto pt-36 px-4 md:px-8 pb-24 relative z-10">
+        <div id="local-warning" class="hidden mb-4 px-4 py-3 rounded border border-orange-400/50 bg-orange-500/10 text-orange-200 text-xs" data-i18n="past.localWarning">当前浏览器无法持久保存（可能处于无痕模式或 file:// 打开），关闭后数据会丢失。</div>
+
+        <section class="mb-6">
+            <h1 class="font-serif-base text-3xl md:text-5xl font-bold text-primary tracking-[0.15em] uppercase gold-neon-glow" data-i18n="past.h1">历史档案</h1>
+            <p class="mt-3 text-white/55 text-sm md:text-base" data-i18n="past.sub">测评记录、偏好快照与数据备份全部只存在本机浏览器。</p>
+        </section>
+
+        <!-- 测评记录 -->
+        <section class="mb-10">
+            <div class="flex items-center gap-3 mb-3">
+                <h2 class="text-primary font-bold text-lg tracking-[0.15em] uppercase" data-i18n="past.quiz.title">原型测评记录</h2>
+                <a href="calculator.html" class="kxx-btn !py-1 !px-3 !text-[10px]" data-i18n="nav.calc">原型测评</a>
+            </div>
+            <div id="quiz-history" class="space-y-3"></div>
+            <p id="quiz-empty" class="hidden text-white/35 text-sm py-6" data-i18n="past.quiz.empty">还没有测评记录，去做一次测评吧。</p>
+        </section>
+
+        <!-- 快照 -->
+        <section class="mb-10">
+            <div class="flex items-center gap-3 mb-3">
+                <h2 class="text-primary font-bold text-lg tracking-[0.15em] uppercase" data-i18n="past.snap.title">偏好清单快照</h2>
+                <a href="kinklist.html" class="kxx-btn !py-1 !px-3 !text-[10px]" data-i18n="nav.checklist">偏好清单</a>
+            </div>
+            <div id="snap-list" class="grid md:grid-cols-2 gap-3"></div>
+            <p id="snap-empty" class="hidden text-white/35 text-sm py-6" data-i18n="past.snap.empty">还没有保存过快照，可在偏好清单页保存。</p>
+        </section>
+
+        <!-- 备份 -->
+        <section class="kxx-card p-4 md:p-6">
+            <h2 class="text-primary font-bold text-lg tracking-[0.15em] uppercase" data-i18n="past.data.title">数据备份</h2>
+            <p class="text-white/45 text-xs mt-1 mb-4" data-i18n="past.data.desc">导出 JSON 备份，或从备份文件恢复。</p>
+            <div class="flex flex-wrap gap-2">
+                <button id="btn-export-json" type="button" class="kxx-btn kxx-btn-gold" data-i18n="past.data.export">导出 JSON 备份</button>
+                <button id="btn-import-json" type="button" class="kxx-btn" data-i18n="past.data.import">导入 JSON 备份</button>
+                <input id="file-import-json" type="file" accept="application/json,.json" class="hidden"/>
+                <button id="btn-clear-data" type="button" class="kxx-btn !text-red-300/80 hover:!border-red-400 hover:!text-red-300" data-i18n="past.data.clear">清空全部本机数据</button>
+            </div>
+            <p id="backup-status" class="text-white/45 text-xs mt-3"></p>
+        </section>
+
+        <footer class="mt-14 text-center space-y-2">
+            <p class="text-white/25 text-[11px] tracking-wider" data-i18n="footer.disclaimer">仅限 18 岁以上成年人 · 数据只保存在本机浏览器</p>
+            <p class="text-white/20 italic text-[10px] tracking-[0.5em] uppercase" data-i18n="footer.copy">版权所有 © 2026 KinkxKnow</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-lg bg-[#0b1220] border border-primary/50 text-primary text-xs font-bold tracking-wider shadow-2xl"></div>
+
+    <script src="data/kinks-data.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="i18n.js"></script>
+    <script src="js/history-ui.js"></script>
+</body>
+</html>

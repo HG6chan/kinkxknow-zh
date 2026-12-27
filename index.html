@@ -7,6 +7,7 @@
     <script src="vendor/tailwind.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -31,55 +32,14 @@
             },
         }
     </script>
-    <style type="text/tailwindcss">
-        :root {
-            --gold: #D4AF37;
-            --neon-pink: #FF1493;
-            --royal-dark: #050a14;
-        }
-        body {
-            background-color: var(--royal-dark);
-        }
-        .neon-bg {
-            background-image: url('https://www.shutterstock.com/image-vector/vibrant-pink-neon-line-art-600nw-2620013953.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            mix-blend-mode: screen;
-        }
-        .gold-neon-glow {
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.6),
-                         0 0 20px rgba(212, 175, 55, 0.4),
-                         0 0 30px rgba(255, 20, 147, 0.3);
-        }
-        .glass-card {
-            background: rgba(5, 10, 20, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
-                        inset 0 0 15px rgba(255, 20, 147, 0.1);
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-card:hover {
-            border-color: #FF1493;
-            transform: translateY(-10px);
-            box-shadow: 0 12px 40px 0 rgba(255, 20, 147, 0.2),
-                        inset 0 0 20px rgba(212, 175, 55, 0.2);
-        }
-        .card-image-overlay {
-            background: linear-gradient(to bottom, rgba(5, 10, 20, 0.2), rgba(5, 10, 20, 0.9));
-        }
-        .neon-border-glow {
-            box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
-        }
-        .title-spacing {
-            letter-spacing: 0.15em;
-        }
+    <style>
+        .home-card { height: 440px; }
+        .home-card:hover { border-color: #FF1493; transform: translateY(-8px); box-shadow: 0 12px 40px 0 rgba(255, 20, 147, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.2); }
+        .neon-border-glow { box-shadow: 0 0 15px rgba(255, 20, 147, 0.4); }
+        .title-spacing { letter-spacing: 0.15em; }
     </style>
 </head>
-<body class="font-sans-clean text-silver-deep selection:bg-neon-pink selection:text-white overflow-x-hidden">
+<body class="font-sans-clean text-silver-deep selection:bg-neon-pink selection:text-white overflow-x-hidden bg-royal-dark">
 
 <div class="fixed inset-0 z-0 bg-royal-dark">
     <div class="absolute inset-0 neon-bg opacity-40"></div>
@@ -87,65 +47,89 @@
 </div>
 
 <div class="relative z-10 flex min-h-screen flex-col">
-    <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-8">
-        <div class="flex items-center gap-4">
-            <div class="size-10 text-gold-rich drop-shadow-[0_0_8px_rgba(255,20,147,0.5)]">
-                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path>
-                </svg>
-            </div>
-            <h2 class="text-gold-rich font-serif-base text-xl font-bold tracking-[0.3em] uppercase">Kink X Know</h2>
-        </div>
-        <nav class="hidden lg:flex items-center gap-12">
-            <a class="text-silver-deep hover:text-neon-pink transition-all text-[10px] font-bold tracking-[0.3em] uppercase" href="calculator.html" data-i18n="nav.calc">性癖测评</a>
-            <a class="text-silver-deep hover:text-neon-pink transition-all text-[10px] font-bold tracking-[0.3em] uppercase" href="#" data-i18n="nav.shop">周边商店</a>
-        </nav>
-        <div class="flex items-center gap-4">
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-gold-rich/10 bg-royal-dark/85">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="images/kinkxknow.png" alt="KinkXKnow" class="h-8 w-8 md:h-9 md:w-9 object-contain"/>
+                <h2 class="text-gold-rich font-serif-base text-base md:text-xl font-bold tracking-[0.25em] uppercase">Kink X Know</h2>
+            </a>
             <div class="lang-switch" role="group" aria-label="Language / 语言">
                 <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
                 <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
             </div>
-            <button class="border border-gold-rich/50 px-8 py-2 text-gold-rich text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-gold-rich hover:text-royal-dark transition-all duration-500">
-                <span data-i18n="nav.donate">赞助</span>
-            </button>
         </div>
+        <nav class="max-w-7xl mx-auto px-4 md:px-10 pb-2 flex items-center gap-5 md:gap-8 overflow-x-auto whitespace-nowrap text-[10px] font-bold tracking-[0.22em] uppercase kxx-nav">
+            <a class="text-gold-rich border-b border-gold-rich pb-1" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">原型测评</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="kinklist.html" data-i18n="nav.checklist">偏好清单</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="compare.html" data-i18n="nav.compare">双人对比</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="past.html" data-i18n="nav.past">历史档案</a>
+            <a class="text-silver-deep hover:text-neon-pink transition-all" href="about.html" data-i18n="nav.about">关于</a>
+        </nav>
     </header>
 
     <main class="flex-1">
-        <section class="h-screen flex flex-col items-center justify-center text-center px-4">
+        <section class="min-h-[92vh] flex flex-col items-center justify-center text-center px-4 pt-36 pb-10 relative">
             <div class="space-y-4">
                 <p class="text-neon-pink font-serif-elegant italic text-lg tracking-[0.4em] uppercase opacity-80 mb-4" data-i18n="index.hero_kicker">神圣的欲望</p>
-                <h1 class="font-ornate text-gold-rich text-7xl md:text-[10rem] font-black leading-none title-spacing gold-neon-glow">
+                <h1 class="font-ornate text-gold-rich text-5xl sm:text-7xl md:text-[9rem] font-black leading-none title-spacing gold-neon-glow">
                     KINK X KNOW
                 </h1>
-                <div class="flex items-center justify-center gap-8 mt-8">
-                    <div class="h-[1px] w-16 bg-gradient-to-r from-transparent via-gold-rich/60 to-transparent"></div>
-                    <p class="text-silver-deep font-light text-sm tracking-[0.5em] uppercase" data-i18n="index.hero_sub">探索那个一直在等你的世界</p>
-                    <div class="h-[1px] w-16 bg-gradient-to-r from-transparent via-gold-rich/60 to-transparent"></div>
+                <div class="flex items-center justify-center gap-4 md:gap-8 mt-8">
+                    <div class="h-[1px] w-10 md:w-16 bg-gradient-to-r from-transparent via-gold-rich/60 to-transparent"></div>
+                    <p class="text-silver-deep font-light text-xs md:text-sm tracking-[0.35em] md:tracking-[0.5em] uppercase" data-i18n="index.hero_sub">探索那个一直在等你的世界</p>
+                    <div class="h-[1px] w-10 md:w-16 bg-gradient-to-r from-transparent via-gold-rich/60 to-transparent"></div>
                 </div>
             </div>
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
-                <div class="w-px h-16 bg-gradient-to-b from-gold-rich to-transparent"></div>
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+                <div class="w-px h-14 bg-gradient-to-b from-gold-rich to-transparent"></div>
             </div>
         </section>
 
-        <section class="max-w-[1400px] mx-auto w-full px-8 pb-32">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <section class="max-w-[1400px] mx-auto w-full px-4 md:px-8 pb-24">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
 
-                <a href="calculator.html" class="glass-card group relative h-[500px] flex flex-col justify-end p-8 cursor-pointer">
+                <a href="calculator.html" id="card-calc" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
                     <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
-                        <img alt="诱惑艺术" data-i18n-alt="index.alt.calc" class="w-full h-full object-cover" src="https://static.wixstatic.com/media/7e5434_578646af5a6746f6ab0237847c4cdee2~mv2.jpg/v1/fill/w_270,h_405,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7e5434_578646af5a6746f6ab0237847c4cdee2~mv2.jpg"/>
+                        <img alt="诱惑艺术" data-i18n-alt="index.alt.calc" class="w-full h-full object-cover" src="images/calc.jpg"/>
                     </div>
                     <div class="absolute inset-0 card-image-overlay z-10"></div>
                     <div class="relative z-20 space-y-4">
                         <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">calculate</span>
-                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.calc.title">性癖测评</h3>
-                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.calc.desc">回答几道题，看清你心底真正的渴望。</p>
+                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.calc.title">原型测评</h3>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.calc.desc">24 题经典或 72 题深度，看清你的 11 种角色原型。</p>
                         <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
                     </div>
                 </a>
 
-                <a href="understanding.html" class="glass-card group relative h-[500px] flex flex-col justify-end p-8 cursor-pointer">
+                <a href="kinklist.html" id="card-checklist" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
+                    <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
+                        <img alt="偏好清单" data-i18n-alt="index.alt.checklist" class="w-full h-full object-cover" src="images/lips.png"/>
+                    </div>
+                    <div class="absolute inset-0 card-image-overlay z-10"></div>
+                    <div class="relative z-20 space-y-4">
+                        <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">checklist</span>
+                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.checklist.title">偏好清单</h3>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.checklist.desc">31 类 445 条双语清单，六档勾选，支持精简 / 经典 / 完整。</p>
+                        <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
+                    </div>
+                </a>
+
+                <a href="compare.html" id="card-compare" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
+                    <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
+                        <img alt="双人对比" data-i18n-alt="index.alt.compare" class="w-full h-full object-cover" src="images/hug.png"/>
+                    </div>
+                    <div class="absolute inset-0 card-image-overlay z-10"></div>
+                    <div class="relative z-20 space-y-4">
+                        <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">compare_arrows</span>
+                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.compare.title">双人对比</h3>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.compare.desc">交换分享码，生成本地红线冲突与契合报告。</p>
+                        <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
+                    </div>
+                </a>
+
+                <a href="understanding.html" id="card-glossary" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
                     <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
                         <img alt="艺术配图" data-i18n-alt="index.alt.kk" class="w-full h-full object-cover" src="images/handrope.png"/>
                     </div>
@@ -153,33 +137,33 @@
                     <div class="relative z-20 space-y-4">
                         <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">explore</span>
                         <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.kk.title">性癖图鉴</h3>
-                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.kk.desc">遍览各种性癖，深入了解这个领域。</p>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.kk.desc">概念科普与 445 条词条速查。</p>
                         <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
                     </div>
                 </a>
 
-                <a href="past.html" class="glass-card group relative h-[500px] flex flex-col justify-end p-8 cursor-pointer">
+                <a href="past.html" id="card-past" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
                     <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
-                        <img alt="档案" data-i18n-alt="index.alt.past" class="w-full h-full object-cover" src="https://static.wixstatic.com/media/7e5434_5a74de3067ba4d6b9fa0e13c0a2fa7a1~mv2.jpg/v1/fill/w_279,h_517,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Riding-bounded-20x38.jpg"/>
+                        <img alt="档案" data-i18n-alt="index.alt.past" class="w-full h-full object-cover" src="images/heels.png"/>
                     </div>
                     <div class="absolute inset-0 card-image-overlay z-10"></div>
                     <div class="relative z-20 space-y-4">
                         <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">history_edu</span>
-                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.past.title">历史结果</h3>
-                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.past.desc">重温你的性癖测评档案。</p>
+                        <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.past.title">历史档案</h3>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.past.desc">回看测评记录，保存偏好快照与备份。</p>
                         <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
                     </div>
                 </a>
 
-                <a href="about.html" class="glass-card group relative h-[500px] flex flex-col justify-end p-8 cursor-pointer">
+                <a href="about.html" id="card-about" class="glass-card home-card group relative flex flex-col justify-end p-8 cursor-pointer">
                     <div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-70 transition-opacity duration-700">
-                        <img alt="关于插画" data-i18n-alt="index.alt.about" class="w-full h-full object-cover scale-x-[-1]" src="https://thumbs.dreamstime.com/b/animation-portrait-woman-latex-suit-mask-rabbit-red-background-black-patten-frame-symbol-bdsm-place-text-141944724.jpg"/>
+                        <img alt="关于插画" data-i18n-alt="index.alt.about" class="w-full h-full object-cover" src="images/kinkxknow.png"/>
                     </div>
                     <div class="absolute inset-0 card-image-overlay z-10"></div>
                     <div class="relative z-20 space-y-4">
                         <span class="material-symbols-outlined text-neon-pink text-4xl mb-4 block group-hover:scale-110 transition-transform duration-500">auto_awesome</span>
                         <h3 class="text-gold-rich font-serif-base text-2xl font-bold tracking-widest uppercase" data-i18n="index.card.about.title">关于 Kink X Know</h3>
-                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.about.desc">关于这个项目的一切</p>
+                        <p class="text-silver-deep text-sm font-light leading-relaxed group-hover:text-white transition-colors" data-i18n="index.card.about.desc">项目理念、隐私与来源致谢。</p>
                         <div class="h-[2px] w-12 bg-gold-rich group-hover:w-full group-hover:bg-neon-pink transition-all duration-700"></div>
                     </div>
                 </a>
@@ -187,33 +171,21 @@
             </div>
         </section>
 
-        <section class="py-40 relative">
+        <section class="py-28 relative">
             <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
                 <div class="w-20 h-px bg-neon-pink/50 mx-auto mb-10"></div>
-                <h2 class="text-gold-rich font-ornate text-4xl md:text-5xl font-bold mb-8 tracking-[0.2em]" data-i18n="index.cta.title">准备好踏入这片领域了吗？</h2>
-                <p class="text-silver-deep text-lg mb-12 max-w-2xl mx-auto font-light leading-relaxed italic" data-i18n="index.cta.desc">
-                    了解自己所需的一切，都在这一个地方。
-                </p>
-                <button onclick="window.location.href='calculator.html'" class="px-12 py-4 bg-transparent border-2 border-gold-rich text-gold-rich font-serif-base font-bold text-xs uppercase tracking-[0.4em] hover:bg-neon-pink hover:border-neon-pink hover:text-white transition-all duration-500 neon-border-glow" data-i18n="index.cta.btn">
-                    开始探索
-                </button>
+                <h2 class="text-gold-rich font-ornate text-3xl md:text-5xl font-bold mb-8 tracking-[0.2em]" data-i18n="index.cta.title">准备好踏入这片领域了吗？</h2>
+                <p class="text-silver-deep text-base md:text-lg mb-12 max-w-2xl mx-auto font-light leading-relaxed italic" data-i18n="index.cta.desc">了解自己所需的一切，都在这一个地方。</p>
+                <button onclick="window.location.href='calculator.html'" class="px-12 py-4 bg-transparent border-2 border-gold-rich text-gold-rich font-serif-base font-bold text-xs uppercase tracking-[0.4em] hover:bg-neon-pink hover:border-neon-pink hover:text-white transition-all duration-500 neon-border-glow" data-i18n="index.cta.btn">开始原型测评</button>
             </div>
         </section>
     </main>
 
     <footer class="py-12 border-t border-white/5 bg-royal-dark/80 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
-            <div class="flex items-center gap-8 mb-4">
-                <span class="material-symbols-outlined text-gold-rich/30 text-xl">vaping_rooms</span>
-                <span class="material-symbols-outlined text-neon-pink/30 text-xl">self_improvement</span>
-                <span class="material-symbols-outlined text-gold-rich/30 text-xl">festival</span>
-            </div>
-            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.copy">
-                版权所有 © 2026 KinkXKnow
-            </p>
-            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
-                Dibyanshu | Lucifer
-            </p>
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-3">
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.disclaimer">仅限 18 岁以上成年人 · 数据只保存在本机浏览器</p>
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.copy">版权所有 © 2026 KinkxKnow</p>
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">Dibyanshu | Lucifer</p>
         </div>
     </footer>
 </div>

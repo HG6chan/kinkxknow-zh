@@ -15,6 +15,7 @@
                 extend: {
                     colors: {
                         "primary": "#D4AF37",
+                        "gold-rich": "#D4AF37",
                         "royal-dark": "#050a14",
                         "neon-pink": "#FF1493",
                         "silver-muted": "#A8A8A8",
@@ -29,101 +30,92 @@
             },
         }
     </script>
-    <style type="text/tailwindcss">
-        .manifesto-text {
-            @apply text-silver-muted font-serif-elegant text-xl leading-relaxed italic;
-        }
-        .section-divider {
-            @apply w-24 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent my-16 mx-auto;
-        }
+    <style>
+        .manifesto-text { color: #A8A8A8; font-family: "Playfair Display", "Noto Serif SC", "Songti SC", serif; font-size: 1.125rem; line-height: 1.75; font-style: italic; }
+        .section-divider { width: 6rem; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.4), transparent); margin: 4rem auto; }
         .text-glow-gold { text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
     </style>
 </head>
 <body class="bg-royal-dark font-sans-clean text-white/80 selection:bg-neon-pink overflow-x-hidden">
 
-    <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-8 backdrop-blur-md border-b border-white/5">
-        <div class="flex items-center gap-4">
-            <div class="size-10 text-gold-rich drop-shadow-[0_0_8px_rgba(255,20,147,0.5)]">
-                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path>
-                </svg>
-            </div>
-            <h2 class="text-gold-rich font-serif-base text-xl font-bold tracking-[0.3em] uppercase">Kink X Know</h2>
-        </div>
-        <div class="flex items-center gap-8">
-            <nav class="hidden lg:flex items-center gap-12 text-[10px] font-bold tracking-[0.3em] uppercase">
-                <a class="hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
-                <a class="hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">性癖测评</a>
-                <a class="hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
-            </nav>
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-primary/10 bg-royal-dark/90">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="images/kinkxknow.png" alt="KinkXKnow" class="h-8 w-8 md:h-9 md:w-9 object-contain"/>
+                <h2 class="text-primary font-serif-base text-base md:text-xl font-bold tracking-[0.25em] uppercase">Kink X Know</h2>
+            </a>
             <div class="lang-switch" role="group" aria-label="Language / 语言">
                 <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
                 <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
             </div>
         </div>
+        <nav class="max-w-7xl mx-auto px-4 md:px-10 pb-2 flex items-center gap-5 md:gap-8 overflow-x-auto whitespace-nowrap text-[10px] font-bold tracking-[0.22em] uppercase kxx-nav">
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">原型测评</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="kinklist.html" data-i18n="nav.checklist">偏好清单</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="compare.html" data-i18n="nav.compare">双人对比</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="past.html" data-i18n="nav.past">历史档案</a>
+            <a class="text-primary border-b border-primary pb-1" href="about.html" data-i18n="nav.about">关于</a>
+        </nav>
     </header>
 
-    <main class="relative pt-52 pb-32 px-6">
+    <main class="relative pt-40 pb-24 px-6">
         <div class="max-w-4xl mx-auto">
 
-            <section class="text-center mb-24">
+            <section class="text-center mb-20">
                 <span class="text-neon-pink font-serif-base tracking-[0.6em] uppercase text-[10px] mb-4 block opacity-80" data-i18n="about.kicker">一场安静的叛逆</span>
-                <h1 class="font-ornate text-primary text-5xl md:text-7xl font-black tracking-widest uppercase text-glow-gold mb-6" data-i18n="about.h1">
-                    关于我们
-                </h1>
+                <h1 class="font-ornate text-primary text-5xl md:text-7xl font-black tracking-widest uppercase text-glow-gold mb-6" data-i18n="about.h1">关于我们</h1>
             </section>
 
-            <section class="space-y-12 text-center">
-                <p class="manifesto-text" data-i18n="about.p1">
-                    Kink X Know 诞生于一次安静的叛逆——它邀请你用智识取代禁忌，用雅致取代遮遮掩掩。这不是藏在阴影里的纵情，而是将自我探索升华为一种艺术。
-                </p>
-
-                <p class="manifesto-text" data-i18n="about.p2">
-                    欲望一旦被精准而优雅地审视，便会成为一张人类心灵的地图。既然如此，我们又何必继续别过头去？我们还要假装自己的好奇并不存在，假装多久？
-                </p>
-
+            <section class="space-y-10 text-center">
+                <p class="manifesto-text" data-i18n="about.p1">Kink X Know 诞生于一次安静的叛逆——它邀请你用智识取代禁忌，用雅致取代遮遮掩掩。这不是藏在阴影里的纵情，而是将自我探索升华为一种艺术。</p>
+                <p class="manifesto-text" data-i18n="about.p2">欲望一旦被精准而优雅地审视，便会成为一张人类心灵的地图。既然如此，我们又何必继续别过头去？我们还要假装自己的好奇并不存在，假装多久？</p>
                 <div class="section-divider"></div>
-
-                <p class="text-primary font-serif-base tracking-[0.2em] text-lg uppercase leading-loose" data-i18n="about.quote">
-                    是时候为性癖加冕，让它成为我们文化语言的一部分——让它在光天化日之下自在呼吸，不羞耻，不辩解，无可否认地属于人性。
-                </p>
-
-                <p class="manifesto-text" data-i18n="about.p4">
-                    流行文化曾经只敢低声议论的事，如今我们坦然说出。
-                </p>
+                <p class="text-primary font-serif-base tracking-[0.2em] text-lg uppercase leading-loose" data-i18n="about.quote">是时候为性癖加冕，让它成为我们文化语言的一部分——让它在光天化日之下自在呼吸，不羞耻，不辩解，无可否认地属于人性。</p>
+                <p class="manifesto-text" data-i18n="about.p4">流行文化曾经只敢低声议论的事，如今我们坦然说出。</p>
             </section>
 
             <div class="section-divider"></div>
 
-            <section class="glass-card p-12 rounded-none border-x-0 border-y border-primary/20 text-center">
+            <section class="glass-card p-8 md:p-12 rounded-none border-x-0 border-y border-primary/20 text-center">
                 <h2 class="text-neon-pink font-serif-base text-xs tracking-[0.5em] uppercase mb-8" data-i18n="about.anon.title">匿名至上</h2>
                 <div class="space-y-4">
                     <p class="text-white font-serif-base text-2xl tracking-widest uppercase" data-i18n="about.anon.h">你的数据，只属于你。</p>
-                    <p class="text-silver-muted tracking-[0.3em] text-[10px] uppercase" data-i18n="about.anon.sub">我们计算，我们照亮，然后我们消失。</p>
-                    <p class="text-silver-muted/60 font-light italic text-sm pt-4 max-w-lg mx-auto" data-i18n="about.anon.desc">
-                        什么都不存储，什么都不占有。你的真相始终只属于你自己——不被触碰、不被索取、不可侵犯。
-                    </p>
+                    <p class="text-silver-muted tracking-[0.3em] text-[10px] uppercase" data-i18n="about.anon.sub">我们计算，我们照亮，数据留在你手里。</p>
+                    <p class="text-silver-muted/70 font-light italic text-sm pt-4 max-w-xl mx-auto" data-i18n="about.anon.desc">所有计算与存储都只发生在你的浏览器里，没有任何数据离开本机。</p>
                 </div>
             </section>
 
-            <section class="mt-32 text-center">
+            <!-- 融合与完善 -->
+            <section class="mt-24" id="fusion">
+                <h2 class="font-serif-base text-primary text-2xl tracking-[0.35em] uppercase mb-8 text-center" data-i18n="about.fusion.title">融合与完善</h2>
+                <div class="glass-card p-6 md:p-8 space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                    <p data-i18n="about.fusion.p1">在保留原版 24 题原型测评与黑金视觉的基础上，KinkXKnow 新增了 72 题深度测评、31 类 445 条双语偏好清单、双人四象限对比报告、本地长图导出与历史档案，并补充了图鉴的词条速查。</p>
+                    <p data-i18n="about.fusion.p2">机制灵感来自 SCLeoX/sm-contract（整体态度与子项、双角色视角、分享码与对比）与 adhesivecheese/kinklist（六档清单、长图导出）。全部题目与说明为本项目独立撰写，中英一一对应。</p>
+                    <p data-i18n="about.fusion.p3">分享码与长图都在浏览器本地生成，绝不会上传到第三方图床或服务器。</p>
+                    <p class="text-neon-pink/85" data-i18n="about.fusion.p4">仅面向 18 岁以上成年人；任何玩法都以知情同意（SSC / RACK）、安全词与事后照护为前提。</p>
+                    <div class="pt-3 border-t border-white/10 flex flex-wrap gap-x-6 gap-y-2 text-xs tracking-wider">
+                        <a class="text-primary hover:text-neon-pink underline underline-offset-4" href="https://github.com/HG6chan/kinkxknow-zh" target="_blank" rel="noopener noreferrer" data-i18n="about.fusion.repo">开源仓库（非官方中文衍生版）</a>
+                        <a class="text-white/45 hover:text-neon-pink underline underline-offset-4" href="https://github.com/dkconnect/kinkxknow" target="_blank" rel="noopener noreferrer">Original: dkconnect/kinkxknow</a>
+                        <a class="text-white/45 hover:text-neon-pink underline underline-offset-4" href="https://github.com/SCLeoX/sm-contract" target="_blank" rel="noopener noreferrer">Inspiration: SCLeoX/sm-contract</a>
+                        <a class="text-white/45 hover:text-neon-pink underline underline-offset-4" href="https://github.com/adhesivecheese/kinklist" target="_blank" rel="noopener noreferrer">Inspiration: adhesivecheese/kinklist</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-24 text-center">
                 <span class="material-symbols-outlined text-primary/20 text-6xl mb-8">fingerprint</span>
                 <h2 class="font-serif-base text-primary text-2xl tracking-[0.4em] uppercase mb-10" data-i18n="about.arch.title">构建者</h2>
 
-                <div class="space-y-6 manifesto-text text-lg">
-                    <p data-i18n-html="about.arch.p1">由 <span class="text-white font-bold tracking-widest">Dibyanshu（Lucifer）</span> 策划、设计并编写代码。</p>
-                    <p class="text-silver-muted" data-i18n="about.arch.p2">
-                        有意将诱惑、心理学与数据分析融为一体，只为消解羞耻，并以「被看见」取而代之。
-                    </p>
-                    <p class="text-primary uppercase tracking-[0.2em] text-sm not-italic mt-10" data-i18n="about.arch.p3">
-                        这不是纵欲，而是让一切回归正常。
-                    </p>
-                    <p class="text-white" data-i18n="about.arch.p4">
-                        是为了让你意识到：你从未破碎，只是尚未被探索。
-                    </p>
+                <div class="space-y-6 text-base md:text-lg">
+                    <p class="text-silver-muted italic" data-i18n-html="about.arch.p1">由 <span class="text-white font-bold tracking-widest">Dibyanshu（Lucifer）</span> 策划、设计并编写代码。</p>
+                    <p class="text-silver-muted italic" data-i18n="about.arch.p2">有意将诱惑、心理学与数据分析融为一体，只为消解羞耻，并以「被看见」取而代之。</p>
+                    <p class="text-primary uppercase tracking-[0.2em] text-sm mt-10" data-i18n="about.arch.p3">这不是纵欲，而是让一切回归正常。</p>
+                    <p class="text-white italic" data-i18n="about.arch.p4">是为了让你意识到：你从未破碎，只是尚未被探索。</p>
                 </div>
 
-                <div class="mt-24 pt-12 border-t border-white/5 flex flex-col items-center">
+                <div class="mt-20 pt-10 border-t border-white/5 flex flex-col items-center">
                     <span class="text-primary font-serif-base tracking-[0.5em] text-xs" data-i18n="about.est">始于 2025</span>
                     <span class="text-silver-muted/40 text-[9px] uppercase tracking-[0.3em] mt-2" data-i18n="about.from">于我的书桌</span>
                 </div>
@@ -133,18 +125,10 @@
     </main>
 
     <footer class="py-12 border-t border-white/5 bg-royal-dark/80 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
-            <div class="flex items-center gap-8 mb-4">
-                <span class="material-symbols-outlined text-gold-rich/30 text-xl">vaping_rooms</span>
-                <span class="material-symbols-outlined text-neon-pink/30 text-xl">self_improvement</span>
-                <span class="material-symbols-outlined text-gold-rich/30 text-xl">festival</span>
-            </div>
-            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.copy">
-                版权所有 © 2026 KinkxKnow
-            </p>
-            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">
-                Dibyanshu | Lucifer
-            </p>
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-3">
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.disclaimer">仅限 18 岁以上成年人 · 数据只保存在本机浏览器</p>
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center" data-i18n="footer.copy">版权所有 © 2026 KinkxKnow</p>
+            <p class="text-gold-rich/60 text-[10px] uppercase tracking-[0.5em] font-medium text-center">Dibyanshu | Lucifer</p>
         </div>
     </footer>
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title data-i18n="cmp.title">双人对比 | KinkXKnow</title>
+    <script src="vendor/tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Space+Grotesk:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#D4AF37",
+                        "background-dark": "#050a14",
+                        "neon-pink": "#FF1493",
+                        "gold-glow": "#F4D06F",
+                    },
+                    fontFamily: {
+                        "serif-base": ["Cinzel", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "display": ["Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-dark text-white min-h-screen neon-line-bg overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-primary/10 bg-background-dark/90">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="images/kinkxknow.png" alt="KinkXKnow" class="h-8 w-8 md:h-9 md:w-9 object-contain"/>
+                <h2 class="text-primary font-serif-base text-base md:text-xl font-bold tracking-[0.25em] uppercase">Kink X Know</h2>
+            </a>
+            <div class="lang-switch" role="group" aria-label="Language / 语言">
+                <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+        <nav class="max-w-7xl mx-auto px-4 md:px-10 pb-2 flex items-center gap-5 md:gap-8 overflow-x-auto whitespace-nowrap text-[10px] font-bold tracking-[0.22em] uppercase kxx-nav">
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">原型测评</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="kinklist.html" data-i18n="nav.checklist">偏好清单</a>
+            <a class="text-primary border-b border-primary pb-1" href="compare.html" data-i18n="nav.compare">双人对比</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="past.html" data-i18n="nav.past">历史档案</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="about.html" data-i18n="nav.about">关于</a>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto pt-36 px-4 md:px-8 pb-24 relative z-10">
+        <section class="mb-6">
+            <h1 class="font-serif-base text-3xl md:text-5xl font-bold text-primary tracking-[0.15em] uppercase gold-neon-glow" data-i18n="cmp.h1">双人对比</h1>
+            <p class="mt-3 text-white/55 text-sm md:text-base" data-i18n="cmp.sub">各自填写偏好清单、交换分享码，在本地生成红线冲突与契合报告。</p>
+            <p class="mt-1 text-white/30 text-xs" data-i18n="cmp.privacy">对比完全在浏览器本地完成，不上传任何内容。</p>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-4 mb-6">
+            <!-- A 方 -->
+            <div class="kxx-card p-4 md:p-6 space-y-3" id="card-a">
+                <h2 class="text-primary text-sm font-bold tracking-[0.18em] uppercase" data-i18n="cmp.sideA">A 方（你）</h2>
+                <select id="a-source" class="kxx-select"></select>
+                <div id="a-code-wrap" class="hidden space-y-2">
+                    <textarea id="a-code-input" rows="3" class="kxx-textarea text-[11px] font-mono" placeholder="KXX1:..."></textarea>
+                    <button id="btn-load-a" type="button" class="kxx-btn" data-i18n="cmp.loadA">载入 A 方码</button>
+                </div>
+                <input id="a-name" type="text" maxlength="40" class="kxx-input" data-i18n-placeholder="cmp.namePlaceholder" placeholder="昵称（可选）"/>
+                <p id="a-status" class="text-white/35 text-[11px] leading-relaxed"></p>
+            </div>
+            <!-- B 方 -->
+            <div class="kxx-card p-4 md:p-6 space-y-3" id="card-b">
+                <h2 class="text-neon-pink text-sm font-bold tracking-[0.18em] uppercase" data-i18n="cmp.sideB">B 方（搭档）</h2>
+                <textarea id="b-code-input" rows="4" class="kxx-textarea text-[11px] font-mono" data-i18n-placeholder="cmp.pasteB" placeholder="粘贴 B 方分享码，或含 #b= 的链接"></textarea>
+                <input id="b-name" type="text" maxlength="40" class="kxx-input" data-i18n-placeholder="cmp.namePlaceholder" placeholder="昵称（可选）"/>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-run" type="button" class="kxx-btn kxx-btn-gold" data-i18n="cmp.run">开始对比</button>
+                    <button id="btn-clear-b" type="button" class="kxx-btn" data-i18n="cmp.reset">清空 B 方</button>
+                </div>
+                <p id="b-status" class="text-[11px] leading-relaxed text-red-300/90"></p>
+            </div>
+        </section>
+
+        <section id="compare-result" class="hidden space-y-5"></section>
+
+        <footer class="mt-14 text-center space-y-2">
+            <p class="text-white/25 text-[11px] tracking-wider" data-i18n="cmp.source.note">隐私提示：分享码只包含勾选状态与你选择附带的内容。</p>
+            <p class="text-white/25 text-[11px] tracking-wider" data-i18n="footer.disclaimer">仅限 18 岁以上成年人 · 数据只保存在本机浏览器</p>
+            <p class="text-white/20 italic text-[10px] tracking-[0.5em] uppercase" data-i18n="footer.copy">版权所有 © 2026 KinkxKnow</p>
+        </footer>
+    </main>
+
+    <script src="vendor/pako.min.js"></script>
+    <script src="data/kinks-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/codec.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/export-image.js"></script>
+    <script src="i18n.js"></script>
+    <script src="js/compare-ui.js"></script>
+</body>
+</html>

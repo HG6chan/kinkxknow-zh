@@ -1,14 +1,19 @@
 ﻿# KinkXKnow 本地静态服务：只监听 127.0.0.1，不对外、不上传
+# 端口从 8911 开始逐个尝试（8911-8920），被占用就自动换下一个
+param(
+    [int]$StartPort = 8911,
+    [int]$MaxPort = 8920,
+    [switch]$NoBrowser
+)
 $ErrorActionPreference = 'Stop'
-$port = 8911
 $root = $PSScriptRoot
 
-if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
-    Write-Host ""
-    Write-Host "  端口 $port 已被占用，可能已经开着一个窗口。" -ForegroundColor Yellow
-    Write-Host "  先关掉那个黑色窗口再双击本脚本。" -ForegroundColor Yellow
-    Write-Host ""
-    exit 1
+function Test-PortBusy([int]$p) {
+    try {
+        $c = Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue
+        if ($c) { return $true }
+    } catch { }
+    return $false
 }
 
 $mime = @{
@@ -21,16 +26,41 @@ $mime = @{
     '.woff' = 'font/woff'; '.woff2' = 'font/woff2'; '.ttf' = 'font/ttf'
 }
 
-$listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add("http://127.0.0.1:$port/")
-$listener.Start()
+$listener = $null
+$port = 0
+for ($p = $StartPort; $p -le $MaxPort; $p++) {
+    if (Test-PortBusy $p) { continue }
+    $try = New-Object System.Net.HttpListener
+    try {
+        $try.Prefixes.Add("http://127.0.0.1:$p/")
+        $try.Start()
+        $listener = $try
+        $port = $p
+        break
+    }
+    catch {
+        try { $try.Close() } catch { }
+    }
+}
 
+if (-not $listener) {
+    Write-Host ""
+    Write-Host "  $StartPort-$MaxPort 端口全部被占用，无法启动。" -ForegroundColor Red
+    Write-Host "  请先关闭占用端口的窗口后重试。" -ForegroundColor Yellow
+    Write-Host ""
+    exit 1
+}
+
+$url = "http://127.0.0.1:$port/index.html"
 Write-Host ""
 Write-Host "  KinkXKnow 已启动" -ForegroundColor Green
-Write-Host "  地址  http://127.0.0.1:$port/index.html" -ForegroundColor Cyan
+Write-Host "  地址  $url" -ForegroundColor Cyan
+if ($port -ne $StartPort) {
+    Write-Host "  （端口 $StartPort 被占用，已自动改用 $port）" -ForegroundColor Yellow
+}
 Write-Host "  只在本机运行，不对外开放。关掉这个窗口即停止服务。"
 Write-Host ""
-Start-Process "http://127.0.0.1:$port/index.html"
+if (-not $NoBrowser) { Start-Process $url }
 
 try {
     while ($listener.IsListening) {
@@ -47,6 +77,7 @@ try {
                 $bytes = [System.IO.File]::ReadAllBytes($full)
                 $ext = [System.IO.Path]::GetExtension($full).ToLower()
                 $res.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
+                $res.Headers['Cache-Control'] = 'no-store'
                 $res.ContentLength64 = $bytes.Length
                 $res.OutputStream.Write($bytes, 0, $bytes.Length)
             }

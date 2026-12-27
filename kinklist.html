@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title data-i18n="kl.title">偏好清单 | KinkXKnow</title>
+    <script src="vendor/tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Space+Grotesk:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#D4AF37",
+                        "background-dark": "#050a14",
+                        "neon-pink": "#FF1493",
+                        "gold-glow": "#F4D06F",
+                    },
+                    fontFamily: {
+                        "serif-base": ["Cinzel", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "serif"],
+                        "display": ["Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-dark text-white min-h-screen neon-line-bg overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-primary/10 bg-background-dark/90">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="images/kinkxknow.png" alt="KinkXKnow" class="h-8 w-8 md:h-9 md:w-9 object-contain"/>
+                <h2 class="text-primary font-serif-base text-base md:text-xl font-bold tracking-[0.25em] uppercase">Kink X Know</h2>
+            </a>
+            <div class="lang-switch" role="group" aria-label="Language / 语言">
+                <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+        <nav class="max-w-7xl mx-auto px-4 md:px-10 pb-2 flex items-center gap-5 md:gap-8 overflow-x-auto whitespace-nowrap text-[10px] font-bold tracking-[0.22em] uppercase kxx-nav">
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="calculator.html" data-i18n="nav.calc">原型测评</a>
+            <a class="text-primary border-b border-primary pb-1" href="kinklist.html" data-i18n="nav.checklist">偏好清单</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="compare.html" data-i18n="nav.compare">双人对比</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="understanding.html" data-i18n="nav.kk">性癖图鉴</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="past.html" data-i18n="nav.past">历史档案</a>
+            <a class="text-white/60 hover:text-neon-pink transition-all" href="about.html" data-i18n="nav.about">关于</a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto pt-36 px-4 md:px-8 pb-24 relative z-10">
+        <section class="mb-6">
+            <h1 class="font-serif-base text-3xl md:text-5xl font-bold text-primary tracking-[0.15em] uppercase gold-neon-glow" data-i18n="kl.h1">偏好清单</h1>
+            <p class="mt-3 text-white/55 text-sm md:text-base" data-i18n="kl.sub">31 类 · 445 条双语条目；六档勾选，数据只保存在你的浏览器。</p>
+            <p class="mt-1 text-white/30 text-xs" data-i18n="kl.privacy">所有数据只保存在本机浏览器；导出图片由本地生成，绝不上传。</p>
+        </section>
+
+        <!-- 工具条 -->
+        <section class="kxx-card p-4 md:p-5 mb-4 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-white/40 text-[11px] font-bold tracking-[0.15em] uppercase" data-i18n="kl.presetLabel">清单档位</span>
+                    <div id="preset-pills" class="flex items-center gap-1.5" role="group">
+                        <button type="button" class="kxx-pill" data-preset="quick" data-i18n="kl.preset.quick">精简</button>
+                        <button type="button" class="kxx-pill" data-preset="classic" data-i18n="kl.preset.classic">经典</button>
+                        <button type="button" class="kxx-pill" data-preset="deep" data-i18n="kl.preset.deep">完整</button>
+                        <button type="button" class="kxx-pill" data-preset="custom" data-i18n="kl.preset.custom">自定义</button>
+                    </div>
+                    <button id="btn-cats" type="button" class="kxx-btn !py-1.5 !px-3" data-i18n="kl.customCats">自定义分类</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2 flex-1 lg:justify-end">
+                    <label class="flex items-center gap-2 text-[11px] text-white/45 shrink-0">
+                        <span data-i18n="kl.roleLabel">我的角色倾向</span>
+                        <select id="role-select" class="kxx-select !w-auto !py-1.5 !text-xs">
+                            <option value="" data-i18n="kl.role.none">不填</option>
+                            <option value="S" data-i18n="kl.role.S">主导方</option>
+                            <option value="M" data-i18n="kl.role.M">臣服方</option>
+                            <option value="switch" data-i18n="kl.role.switch">可切换</option>
+                        </select>
+                    </label>
+                    <input id="nickname-input" type="text" maxlength="40" class="kxx-input !w-full sm:!w-48 !py-1.5 !text-xs" data-i18n-placeholder="kl.nickname" placeholder="昵称（可选）"/>
+                </div>
+            </div>
+
+            <!-- 自定义分类面板 -->
+            <div id="cats-panel" class="hidden border-t border-white/10 pt-4">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <span class="text-primary text-xs font-bold tracking-[0.15em] uppercase" data-i18n="kl.catsTitle">选择要显示的分类</span>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-cats-all" type="button" class="kxx-btn !py-1 !px-2.5 !text-[10px]" data-i18n="kl.catsAll">全选</button>
+                        <button id="btn-cats-none" type="button" class="kxx-btn !py-1 !px-2.5 !text-[10px]" data-i18n="kl.catsNone">全部取消</button>
+                        <button id="btn-cats-done" type="button" class="kxx-btn kxx-btn-gold !py-1 !px-2.5 !text-[10px]" data-i18n="kl.catsDone">完成</button>
+                    </div>
+                </div>
+                <div id="cats-panel-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 flex flex-col md:flex-row md:items-center gap-3">
+                <input id="search-input" type="search" class="kxx-input md:!w-64 !py-1.5 !text-xs" data-i18n-placeholder="kl.search" placeholder="搜索条目…"/>
+                <div id="filter-pills" class="flex items-center gap-1.5 flex-wrap" role="group">
+                    <button type="button" class="kxx-pill" data-filter="all" data-i18n="kl.filter.all">全部</button>
+                    <button type="button" class="kxx-pill" data-filter="unset" data-i18n="kl.filter.unset">未填</button>
+                    <button type="button" class="kxx-pill" data-filter="done" data-i18n="kl.filter.done">已填</button>
+                    <button type="button" class="kxx-pill kxx-pill-pink" data-filter="limit" data-i18n="kl.filter.limit">底线</button>
+                    <button type="button" id="btn-rec" class="kxx-pill kxx-pill-pink" data-i18n="kl.filter.rec">按原型推荐</button>
+                </div>
+                <div class="md:ml-auto flex items-center gap-2">
+                    <button id="btn-collapse-all" type="button" class="kxx-btn !py-1 !px-2.5 !text-[10px]" data-i18n="kl.btn.collapseAll">全部收起</button>
+                    <button id="btn-expand-all" type="button" class="kxx-btn !py-1 !px-2.5 !text-[10px]" data-i18n="kl.btn.expandAll">全部展开</button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                <p id="stats-text" class="text-primary text-xs font-bold tracking-wider"></p>
+                <p id="save-status" class="text-white/30 text-[11px]"></p>
+            </div>
+            <p id="rec-hint" class="hidden text-neon-pink/80 text-[11px]"></p>
+        </section>
+
+        <!-- 操作条 -->
+        <section id="action-bar" class="flex flex-wrap items-center gap-2 mb-4">
+            <button id="btn-share" type="button" class="kxx-btn kxx-btn-gold" data-i18n="kl.btn.shareCode">生成分享码</button>
+            <button id="btn-import-toggle" type="button" class="kxx-btn" data-i18n="kl.btn.importCode">导入分享码</button>
+            <button id="btn-export" type="button" class="kxx-btn kxx-btn-pink" data-i18n="kl.btn.exportImg">导出长图 PNG</button>
+            <button id="btn-snapshot" type="button" class="kxx-btn" data-i18n="kl.btn.snapshot">保存快照</button>
+            <a href="compare.html" class="kxx-btn" data-i18n="kl.btn.goCompare">去双人对比</a>
+            <button id="btn-clear" type="button" class="kxx-btn !text-red-300/80 hover:!border-red-400 hover:!text-red-300" data-i18n="kl.btn.clear">清空清单</button>
+        </section>
+
+        <!-- 分享面板 -->
+        <section id="share-panel" class="hidden kxx-card p-4 md:p-5 mb-4 space-y-3">
+            <h3 class="text-primary text-xs font-bold tracking-[0.18em] uppercase" data-i18n="kl.shareTitle">分享码（发给搭档，在「双人对比」粘贴）</h3>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/65">
+                <label class="flex items-center gap-2 cursor-pointer"><input id="inc-memo" type="checkbox" class="accent-[#D4AF37]"/><span data-i18n="kl.includeMemo">分享码附带备注</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="inc-arch" type="checkbox" class="accent-[#D4AF37]"/><span data-i18n="kl.includeArch">分享码附带我的原型标签</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="inc-nick" type="checkbox" class="accent-[#D4AF37]"/><span data-i18n="kl.includeNick">分享码附带昵称</span></label>
+            </div>
+            <textarea id="share-code-output" readonly rows="3" class="kxx-textarea !min-h-[64px] text-[11px] break-all font-mono"></textarea>
+            <div class="flex flex-wrap gap-2">
+                <button id="btn-copy-code" type="button" class="kxx-btn kxx-btn-gold" data-i18n="kl.copy">复制</button>
+                <button id="btn-copy-link" type="button" class="kxx-btn" data-i18n="kl.btn.copyLink">复制链接</button>
+            </div>
+        </section>
+
+        <!-- 导入面板 -->
+        <section id="import-panel" class="hidden kxx-card p-4 md:p-5 mb-4 space-y-3">
+            <h3 class="text-primary text-xs font-bold tracking-[0.18em] uppercase" data-i18n="kl.importTitle">粘贴对方或自己的分享码</h3>
+            <textarea id="share-code-input" rows="3" class="kxx-textarea text-[11px] font-mono" placeholder="KXX1:..."></textarea>
+            <div class="flex flex-wrap gap-2">
+                <button id="btn-import-confirm" type="button" class="kxx-btn kxx-btn-gold" data-i18n="kl.importBtn">导入并覆盖当前清单</button>
+                <button id="btn-import-close" type="button" class="kxx-btn" data-i18n="common.close">关闭</button>
+            </div>
+        </section>
+
+        <!-- 备注 -->
+        <details class="kxx-card p-4 md:p-5 mb-6">
+            <summary class="cursor-pointer text-primary text-xs font-bold tracking-[0.18em] uppercase select-none" data-i18n="kl.memo">备注与安全词（默认不随分享码发送）</summary>
+            <div class="grid md:grid-cols-3 gap-3 mt-4">
+                <label class="block">
+                    <span class="block text-[11px] text-white/45 mb-1" data-i18n="kl.memo.safeword">安全词</span>
+                    <textarea id="memo-safeword" maxlength="240" class="kxx-textarea"></textarea>
+                </label>
+                <label class="block">
+                    <span class="block text-[11px] text-white/45 mb-1" data-i18n="kl.memo.limits">硬底线</span>
+                    <textarea id="memo-limits" maxlength="240" class="kxx-textarea"></textarea>
+                </label>
+                <label class="block">
+                    <span class="block text-[11px] text-white/45 mb-1" data-i18n="kl.memo.aftercare">照护需求</span>
+                    <textarea id="memo-aftercare" maxlength="240" class="kxx-textarea"></textarea>
+                </label>
+            </div>
+        </details>
+
+        <!-- 分类导航 -->
+        <nav id="cat-nav" class="flex gap-2 overflow-x-auto kxx-scroll pb-2 mb-4" aria-label="categories"></nav>
+
+        <!-- 分类列表 -->
+        <div id="cat-list" class="space-y-4"></div>
+        <p id="empty-tip" class="hidden text-center text-white/35 text-sm py-16" data-i18n="kl.empty">没有匹配的条目</p>
+
+        <footer class="mt-14 text-center space-y-2">
+            <p class="text-white/25 text-[11px] tracking-wider" data-i18n="footer.disclaimer">仅限 18 岁以上成年人 · 数据只保存在本机浏览器</p>
+            <p class="text-white/20 italic text-[10px] tracking-[0.5em] uppercase" data-i18n="footer.copy">版权所有 © 2026 KinkxKnow</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-lg bg-[#0b1220] border border-primary/50 text-primary text-xs font-bold tracking-wider shadow-2xl"></div>
+
+    <script src="vendor/pako.min.js"></script>
+    <script src="data/kinks-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/codec.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/export-image.js"></script>
+    <script src="i18n.js"></script>
+    <script src="js/checklist-ui.js"></script>
+</body>
+</html>

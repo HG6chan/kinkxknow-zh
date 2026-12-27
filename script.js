@@ -1,8 +1,12 @@
 class StyleExplorer {
     constructor() {
+        this.mode = 'classic';
         this.currentStep = 0;
         this.answers = {};
+        this.answersByMode = { classic: {}, deep: {} };
         this.showingResults = false;
+        this.shellHTML = '';
+        this.shellReplaced = false;
 
         this.styleDetails = {
             Submissive: {
@@ -183,7 +187,8 @@ class StyleExplorer {
             }
         };
 
-        this.questions = [
+        // 原版 24 题：文本与顺序保持不变
+        this.classicQuestions = [
             { id: 'safeword', group: { zh: '安全', en: 'Safety' }, text: { zh: '在任何游戏开始之前，约定好安全词（Safeword）体系有多重要？', en: 'How important is a Safeword system established before any play?' } },
             { id: 'vulnerability', group: { zh: '安全', en: 'Safety' }, text: { zh: '你有多愿意向对方袒露情感上的脆弱？', en: 'How open are you to sharing emotional vulnerabilities?' } },
             { id: 'checkin', group: { zh: '安全', en: 'Safety' }, text: { zh: '在高强度游戏过程中，「场景状态确认（scene check-in）」有多关键？', en: 'How crucial is a "scene check-in" mechanism during intense play?' } },
@@ -209,7 +214,9 @@ class StyleExplorer {
             { id: 'blood', group: { zh: '边界', en: 'Edge' }, text: { zh: '你对见血玩法（Blood Play）感觉如何？', en: 'How do you feel about Blood Play?' } },
             { id: 'pain_tolerance', group: { zh: '边界', en: 'Edge' }, text: { zh: '你如何看待不断挑战自己的疼痛耐受上限？', en: 'How do you feel about pushing Pain Tolerance?' } }
         ];
+        this.questions = this.classicQuestions;
 
+        // 原版 11 原型权重矩阵：保持不变
         this.traitWeights = {
             Submissive: { safeword: 1, vulnerability: 2, contract: 1, autonomy: 1 },
             Brat: { autonomy: -1, humiliation: 1, impact: 1, feedback: -1 },
@@ -224,19 +231,143 @@ class StyleExplorer {
             Disciplinarian: { contract: 2, tasking: 2, impact: 2, feedback: 2 }
         };
 
+        this.deepQuestions = Array.isArray(window.KXX_DEEP_QUESTIONS) ? window.KXX_DEEP_QUESTIONS : [];
+
         this.init();
     }
 
     lang() { return window.KXX ? KXX.getLang() : 'zh'; }
     ui() { const l = this.lang(); return KXX.ui[l] || KXX.ui.zh; }
 
-    init() { this.renderStep(); }
+    init() {
+        const card = document.getElementById('quiz-card');
+        if (card) this.shellHTML = card.innerHTML;
+        this.restoreDraft();
+        this.applyModeQuestions();
+        this.bindModeBar();
+        this.renderModeBar();
+        this.renderStep();
+    }
 
-    renderStep() {
-        if (!document.getElementById('quiz-card')) return;
+    /* ---------- 模式与题库 ---------- */
+    applyModeQuestions() {
+        this.questions = this.mode === 'deep'
+            ? this.classicQuestions.concat(this.deepQuestions)
+            : this.classicQuestions;
+    }
+
+    setMode(mode) {
+        if (mode !== 'classic' && mode !== 'deep') return;
+        if (mode === this.mode) return;
+        this.answersByMode[this.mode] = Object.assign({}, this.answers);
+        this.mode = mode;
+        this.answers = Object.assign({}, this.answersByMode[mode] || {});
+        this.currentStep = 0;
         this.showingResults = false;
+        this.applyModeQuestions();
+        // 找到第一个未作答的题，方便继续
+        let firstUnanswered = -1;
+        for (let i = 0; i < this.questions.length; i++) {
+            if (this.answers[this.questions[i].id] === undefined) { firstUnanswered = i; break; }
+        }
+        this.currentStep = firstUnanswered === -1 ? 0 : firstUnanswered;
+        this.saveDraft();
+        this.renderModeBar();
+        this.renderStep();
+    }
+
+    bindModeBar() {
+        const bc = document.getElementById('mode-classic');
+        const bd = document.getElementById('mode-deep');
+        if (bc) bc.onclick = () => this.setMode('classic');
+        if (bd) bd.onclick = () => this.setMode('deep');
+        const rr = document.getElementById('resume-restart');
+        if (rr) rr.onclick = () => this.resetProgress();
+    }
+
+    renderModeBar() {
+        const bc = document.getElementById('mode-classic');
+        const bd = document.getElementById('mode-deep');
+        const hint = document.getElementById('mode-hint');
+        const L = this.ui();
+        const base = 'flex-1 px-3 py-2 text-[11px] md:text-xs font-bold tracking-[0.15em] uppercase border rounded transition-all';
+        const on = 'border-primary bg-primary/15 text-primary shadow-[0_0_18px_rgba(212,175,55,0.25)]';
+        const off = 'border-white/10 text-white/45 hover:border-primary/60 hover:text-primary/80';
+        if (bc) {
+            bc.className = base + ' ' + (this.mode === 'classic' ? on : off);
+            bc.setAttribute('aria-pressed', this.mode === 'classic' ? 'true' : 'false');
+        }
+        if (bd) {
+            bd.className = base + ' ' + (this.mode === 'deep' ? on : off);
+            bd.setAttribute('aria-pressed', this.mode === 'deep' ? 'true' : 'false');
+        }
+        if (hint) hint.textContent = window.KXX ? KXX.t('calc.modeHint') : '';
+        const note = document.getElementById('mode-count');
+        if (note) note.textContent = (this.mode === 'deep' ? L.modeDeep : L.modeClassic) + ' · ' + this.questions.length;
+    }
+
+    /* ---------- 草稿持久化 ---------- */
+    saveDraft() {
+        if (!window.KXXStore) return;
+        this.answersByMode[this.mode] = Object.assign({}, this.answers);
+        KXXStore.write(KXXStore.KEYS.DRAFT, {
+            mode: this.mode,
+            currentStep: this.currentStep,
+            answers: this.answers,
+            byMode: this.answersByMode,
+            updatedAt: KXXStore.now()
+        });
+        const el = document.getElementById('save-note');
+        if (el) {
+            el.textContent = this.ui().saved || '';
+            el.classList.remove('opacity-0');
+            clearTimeout(this._saveTimer);
+            this._saveTimer = setTimeout(() => el.classList.add('opacity-0'), 1400);
+        }
+    }
+
+    restoreDraft() {
+        if (!window.KXXStore) return;
+        const d = KXXStore.read(KXXStore.KEYS.DRAFT, null);
+        if (!d || typeof d !== 'object') return;
+        const hasAnswers = d.answers && typeof d.answers === 'object' && Object.keys(d.answers).length > 0;
+        const hasProgress = typeof d.currentStep === 'number' && d.currentStep > 0;
+        if (!hasAnswers && !hasProgress) return;
+        if (d.mode === 'deep' || d.mode === 'classic') this.mode = d.mode;
+        this.answersByMode = Object.assign({ classic: {}, deep: {} }, d.byMode || {});
+        this.answers = Object.assign({}, d.answers || this.answersByMode[this.mode] || {});
+        this.answersByMode[this.mode] = Object.assign({}, this.answers);
+        this.currentStep = Math.max(0, Math.min(Number(d.currentStep) || 0, (this.mode === 'deep' ? this.classicQuestions.length + this.deepQuestions.length : this.classicQuestions.length) - 1));
+        const note = document.getElementById('resume-note');
+        if (note) {
+            note.classList.remove('hidden');
+            note.classList.add('flex');
+        }
+    }
+
+    resetProgress() {
+        this.answers = {};
+        this.answersByMode[this.mode] = {};
+        this.currentStep = 0;
+        this.showingResults = false;
+        if (window.KXXStore) KXXStore.remove(KXXStore.KEYS.DRAFT);
+        const note = document.getElementById('resume-note');
+        if (note) { note.classList.add('hidden'); note.classList.remove('flex'); }
+        this.renderStep();
+    }
+
+    /* ---------- 做题 ---------- */
+    renderStep() {
+        const card = document.getElementById('quiz-card');
+        if (!card) return;
+        this.showingResults = false;
+        if (this.shellReplaced) {
+            card.innerHTML = this.shellHTML;
+            this.shellReplaced = false;
+        }
         const L = this.ui();
         const q = this.questions[this.currentStep];
+        if (!q) return;
         const progress = ((this.currentStep + 1) / this.questions.length) * 100;
 
         document.getElementById('entry-count').textContent = L.entry(this.romanize(this.currentStep + 1), this.romanize(this.questions.length));
@@ -249,6 +380,8 @@ class StyleExplorer {
         if (nextBtn) {
             nextBtn.textContent = this.currentStep === this.questions.length - 1 ? L.view : L.next;
         }
+        const prevBtn = document.getElementById('prev-btn');
+        if (prevBtn) prevBtn.disabled = this.currentStep === 0;
 
         const container = document.getElementById('scale-container');
         container.innerHTML = '';
@@ -261,9 +394,15 @@ class StyleExplorer {
             btn.textContent = i;
             btn.onclick = () => {
                 this.answers[q.id] = i;
+                this.saveDraft();
                 this.renderStep();
             };
             container.appendChild(btn);
+        }
+        const modeTag = document.getElementById('mode-tag');
+        if (modeTag) {
+            const isDeepQ = q.id && q.id.charAt(0) === 'd' && q.id.length === 3 && this.mode === 'deep';
+            modeTag.textContent = isDeepQ && window.KXX ? KXX.t('calc.deepBadge') : '';
         }
     }
 
@@ -274,25 +413,92 @@ class StyleExplorer {
         }
         if (this.currentStep < this.questions.length - 1) {
             this.currentStep++;
+            this.saveDraft();
             this.renderStep();
         } else {
-            this.showResults();
+            this.showResults(true, true);
         }
     }
 
-    prevStep() { if (this.currentStep > 0) { this.currentStep--; this.renderStep(); } }
+    prevStep() {
+        if (this.currentStep > 0) {
+            this.currentStep--;
+            this.saveDraft();
+            this.renderStep();
+        }
+    }
 
-    // 语言切换后刷新当前视图：做题中重绘当前题，结果页重绘结果（不重放彩带）
+    // 语言切换后刷新当前视图：做题中重绘当前题，结果页重绘结果（不重放彩带、不重复写历史）
     refreshLanguage() {
+        this.renderModeBar();
         if (this.showingResults) {
-            this.showResults(false);
+            this.showResults(false, false);
         } else {
             this.renderStep();
         }
     }
 
-    showResults(celebrate = true) {
+    aggregateWeights() {
+        const merged = {};
+        Object.keys(this.styleDetails).forEach((style) => {
+            merged[style] = Object.assign({}, this.traitWeights[style] || {});
+        });
+        if (this.mode === 'deep' && this.deepQuestions.length) {
+            this.deepQuestions.forEach((q) => {
+                if (!q.weights) return;
+                Object.keys(q.weights).forEach((style) => {
+                    if (!merged[style]) merged[style] = {};
+                    merged[style][q.id] = (merged[style][q.id] || 0) + q.weights[style];
+                });
+            });
+        }
+        return merged;
+    }
+
+    calculateScores() {
+        const weights = this.aggregateWeights();
+        const finalScores = {};
+        Object.keys(weights).forEach(style => {
+            let stylePoints = 0;
+            let totalPossible = 0;
+            Object.entries(weights[style]).forEach(([qid, weight]) => {
+                const answer = this.answers[qid] || 0;
+                stylePoints += (answer * weight);
+                totalPossible += Math.abs(weight) * 10;
+            });
+            finalScores[style] = totalPossible > 0 ? (stylePoints / totalPossible) * 100 : 0;
+        });
+        return finalScores;
+    }
+
+    recordHistory(scores, topStyle) {
+        if (!window.KXXStore) return;
+        const list = KXXStore.read(KXXStore.KEYS.HISTORY, []);
+        const rounded = {};
+        Object.keys(scores).forEach((k) => { rounded[k] = Math.round(scores[k] * 10) / 10; });
+        const qa = [];
+        this.questions.forEach((q) => {
+            if (this.answers[q.id] !== undefined) {
+                qa.push({ id: q.id, g: q.group, t: q.text, a: this.answers[q.id] });
+            }
+        });
+        list.unshift({
+            id: KXXStore.uid(),
+            ts: KXXStore.now(),
+            mode: this.mode,
+            top: topStyle,
+            scores: rounded,
+            total: this.questions.length,
+            answers: Object.assign({}, this.answers),
+            qa: qa
+        });
+        KXXStore.write(KXXStore.KEYS.HISTORY, list.slice(0, 20));
+    }
+
+    showResults(celebrate = true, record = true) {
         this.showingResults = true;
+        const card = document.getElementById('quiz-card');
+        if (!card) return;
         const lang = this.lang();
         const L = this.ui();
         const scores = this.calculateScores();
@@ -300,7 +506,14 @@ class StyleExplorer {
         const topStyle = sortedStyles[0][0];
         const details = this.styleDetails[topStyle];
 
-        if (celebrate) {
+        if (record) {
+            this.recordHistory(scores, topStyle);
+            if (window.KXXStore) KXXStore.remove(KXXStore.KEYS.DRAFT);
+            const note = document.getElementById('resume-note');
+            if (note) { note.classList.add('hidden'); note.classList.remove('flex'); }
+        }
+
+        if (celebrate && typeof confetti === 'function') {
             confetti({ particleCount: 400, spread: 100, origin: { y: 0.6 }, colors: ['#D4AF37', '#FF1493'] });
         }
 
@@ -308,11 +521,13 @@ class StyleExplorer {
             ? `<p class="text-primary/60 text-sm tracking-[0.4em] uppercase">${details.en}</p>`
             : '';
 
+        const modeBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full border border-primary/40 bg-primary/10 text-primary text-[10px] font-bold tracking-[0.25em] uppercase">${this.mode === 'deep' ? L.modeDeep : L.modeClassic}</span>`;
+
         const quoteOpen = lang === 'zh' ? '「' : '“';
         const quoteClose = lang === 'zh' ? '」' : '”';
-        const card = document.getElementById('quiz-card');
         card.innerHTML = `
             <div class="flex flex-col items-center text-center gap-6 fade-in">
+                <div class="flex items-center gap-3">${modeBadge}<span id="mode-tag" class="text-white/35 text-[10px] tracking-[0.2em] uppercase"></span></div>
                 <span class="text-neon-pink text-[12px] font-bold tracking-[0.5em] uppercase">${L.reveal}</span>
                 <h1 class="font-serif-base text-4xl md:text-6xl text-primary font-bold tracking-widest uppercase mb-2">
                     ${details.label[lang]}
@@ -347,36 +562,60 @@ class StyleExplorer {
                                 <span class="text-primary">${Math.max(0, Math.round(score))}%</span>
                             </div>
                             <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-primary to-neon-pink" style="width: ${Math.max(5, score)}%"></div>
+                                <div class="h-full bg-gradient-to-r from-primary to-neon-pink" style="width: ${Math.max(5, Math.min(100, Math.round(score)))}%"></div>
                             </div>
                         </div>
                     `;
                     }).join('')}
                 </div>
 
-                <button onclick="window.location.href='calculator.html'" class="mt-6 px-10 py-3 border border-white/20 text-white/60 text-[10px] font-bold uppercase tracking-[0.2em] hover:border-primary hover:text-primary transition-all">
-                    ${L.retake}
-                </button>
-                <button onclick="window.location.href='index.html'" class="mt-4 px-12 py-4 border border-primary text-primary font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-primary hover:text-background-dark transition-all">
-                    ${L.backHome}
-                </button>
+                <div class="w-full mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
+                    <button id="to-checklist-btn" type="button" class="px-8 py-4 bg-primary text-background-dark font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-gold-glow transition-all">
+                        ${L.toChecklist}
+                    </button>
+                    <button id="to-history-btn" type="button" class="px-8 py-4 border border-neon-pink/60 text-neon-pink font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-neon-pink hover:text-background-dark transition-all">
+                        ${L.toHistory}
+                    </button>
+                    <button id="retake-btn" type="button" class="px-8 py-4 border border-white/20 text-white/60 text-[10px] font-bold uppercase tracking-[0.2em] hover:border-primary hover:text-primary transition-all">
+                        ${L.retake}
+                    </button>
+                    <button id="back-home-btn" type="button" class="px-8 py-4 border border-white/20 text-white/50 text-[10px] font-bold uppercase tracking-[0.2em] hover:border-primary hover:text-primary transition-all">
+                        ${L.backHome}
+                    </button>
+                </div>
+                <p class="text-white/25 text-[11px]">${window.KXX ? KXX.t('calc.confettiHint') : ''}</p>
             </div>
         `;
+        this.shellReplaced = true;
+
+        const toChecklist = document.getElementById('to-checklist-btn');
+        if (toChecklist) toChecklist.onclick = () => this.goChecklist(topStyle);
+        const toHistory = document.getElementById('to-history-btn');
+        if (toHistory) toHistory.onclick = () => this.goHistory();
+        const retake = document.getElementById('retake-btn');
+        if (retake) retake.onclick = () => this.restart();
+        const backHome = document.getElementById('back-home-btn');
+        if (backHome) backHome.onclick = () => { window.location.href = 'index.html'; };
     }
 
-    calculateScores() {
-        const finalScores = {};
-        Object.keys(this.traitWeights).forEach(style => {
-            let stylePoints = 0;
-            let totalPossible = 0;
-            Object.entries(this.traitWeights[style]).forEach(([qid, weight]) => {
-                const answer = this.answers[qid] || 0;
-                stylePoints += (answer * weight);
-                totalPossible += Math.abs(weight) * 10;
-            });
-            finalScores[style] = totalPossible > 0 ? (stylePoints / totalPossible) * 100 : 0;
-        });
-        return finalScores;
+    goChecklist(archetype) {
+        const q = archetype ? ('?arch=' + encodeURIComponent(archetype)) : '';
+        window.location.href = 'kinklist.html' + q;
+    }
+
+    goHistory() {
+        window.location.href = 'past.html';
+    }
+
+    restart() {
+        this.answers = {};
+        this.answersByMode[this.mode] = {};
+        this.currentStep = 0;
+        this.showingResults = false;
+        if (window.KXXStore) KXXStore.remove(KXXStore.KEYS.DRAFT);
+        this.renderStep();
+        const card = document.getElementById('quiz-card');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     romanize(num) {
