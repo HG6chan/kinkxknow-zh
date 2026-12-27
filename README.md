@@ -168,7 +168,7 @@ $$S_{\text{style}} = \frac{\sum_{q \in Q} (a_q \cdot w_{q, \text{style}})}{\sum_
 ```
 node tests/run-unit.js       # 34 项：数据完整性、规则、编解码、导出、统计
 node tests/check-static.js   # 18 项：静态检查、外链/死链、隐私与上传断言
-node tests/e2e-browser.js    # 106 项：Edge 无头 + CDP 真实浏览器端到端（含截图）
+node tests/e2e-browser.js    # 112 项：Edge 无头 + CDP 真实浏览器端到端（含截图）
 ```
 
 端到端测试会启动本地静态服务、拉起无头 Edge，覆盖首页 6 卡、经典 24 题、深度 72 题、草稿恢复、偏好清单勾选/折叠/搜索/过滤/自定义分类/分享码/快照/PNG 导出/导入、双人对比四象限/交叉配对/原型组合/PNG/中英切换、历史档案、图鉴速查跳转、关于页，并断言**全程无外部上传请求、无未捕获 JS 异常**。截图输出在 `tests/screenshots/`（不入库）。

@@ -285,6 +285,7 @@ async function main() {
     })()`));
     await shot('calc-result.png');
     check('结果页按钮：去勾选偏好 / 历史档案 / 重新测评 / 返回首页', await evaluate(`['to-checklist-btn','to-history-btn','retake-btn','back-home-btn'].every(function(id){return !!document.getElementById(id);})`));
+    check('中文结果页按钮文案齐全、整卡不出现 undefined', await evaluate(`document.getElementById('to-checklist-btn').textContent.trim() === '带着结果去勾选偏好' && document.getElementById('to-history-btn').textContent.trim() === '查看历史档案' && document.getElementById('quiz-card').textContent.indexOf('undefined') < 0`), await evaluate(`document.getElementById('to-checklist-btn').textContent + '|' + document.getElementById('to-history-btn').textContent`));
     await evaluate(`document.getElementById('to-checklist-btn').click()`);
     await waitFor(`location.pathname.indexOf('kinklist.html') >= 0 && window.checklistUI && document.querySelectorAll('#cat-list [data-cat]').length > 0`, 10000, '跳转偏好清单');
     check('带了 ?arch= 原型参数并预选推荐分类', await evaluate(`(function(){
@@ -320,6 +321,18 @@ async function main() {
     // 原地重新测评
     await evaluate(`document.getElementById('retake-btn').click()`);
     check('原地「重新测评」回到第 1 题，不跳页', await evaluate(`document.getElementById('q-text') && document.getElementById('q-text').textContent === styleExplorer.questions[0].text.zh && styleExplorer.currentStep === 0 && Object.keys(styleExplorer.answers).length === 0 && location.pathname.indexOf('calculator.html') >= 0`));
+    check('深度模式题号罗马数字正确（24 → XXIV，72 → LXXII）', await evaluate(`styleExplorer.romanize(24) === 'XXIV' && styleExplorer.romanize(72) === 'LXXII' && document.getElementById('entry-count').textContent === '第 I 题 / 共 LXXII 题'`), await evaluate(`document.getElementById('entry-count').textContent`));
+    await evaluate(`document.querySelector('.lang-switch [data-set-lang="en"]').click()`);
+    await sleep(300);
+    check('EN 模式重测后界面全部英文（上一题 → Back，题面/计数/模式条同步）', await evaluate(`(function(){
+      var card = document.getElementById('quiz-card');
+      return document.getElementById('prev-btn').textContent.trim() === 'Back' && document.getElementById('next-btn').textContent.trim() === 'Next Entry' &&
+        document.getElementById('q-text').textContent === styleExplorer.questions[0].text.en && document.getElementById('entry-count').textContent === 'Entry I of LXXII' &&
+        document.getElementById('mode-count').textContent.indexOf('Deep') >= 0 && card.textContent.indexOf('上一题') < 0 && card.textContent.indexOf('下一题') < 0;
+    })()`), await evaluate(`document.getElementById('prev-btn').textContent + '|' + document.getElementById('entry-count').textContent + '|' + document.getElementById('next-btn').textContent`));
+    await evaluate(`document.querySelector('.lang-switch [data-set-lang="zh"]').click()`);
+    await sleep(300);
+    check('切回中文后题号/按钮恢复中文', await evaluate(`document.getElementById('prev-btn').textContent.trim() === '上一题' && document.getElementById('entry-count').textContent === '第 I 题 / 共 LXXII 题' && document.getElementById('q-text').textContent === styleExplorer.questions[0].text.zh`));
 
     /* ================= 4. 偏好清单 ================= */
     console.log('\n[4] 偏好清单');
@@ -720,6 +733,18 @@ async function main() {
       return t.indexOf('没有任何数据离开本机') >= 0 && t.indexOf('融合与完善') >= 0 && t.indexOf('sm-contract') >= 0 && t.indexOf('kinklist') >= 0 && document.querySelectorAll('#fusion a[target="_blank"]').length === 4 && t.indexOf('什么都不存储') < 0;
     })()`));
     check('关于页桌面无重叠', (await overlapReport('.lang-switch button, header nav a')) === '');
+    check('中文模式关于页三条上游链接标签为中文（原版 / 机制灵感）', await evaluate(`(function(){
+      var t = document.getElementById('fusion').textContent;
+      return t.indexOf('原版：dkconnect/kinkxknow') >= 0 && t.indexOf('机制灵感：SCLeoX/sm-contract') >= 0 && t.indexOf('机制灵感：adhesivecheese/kinklist') >= 0 && t.indexOf('Original:') < 0 && t.indexOf('Inspiration:') < 0;
+    })()`), await evaluate(`document.getElementById('fusion').textContent.replace(/\\s+/g, ' ').slice(-160)`));
+    await evaluate(`document.querySelector('.lang-switch [data-set-lang="en"]').click()`);
+    await sleep(250);
+    check('EN 模式关于页三条上游链接标签为英文', await evaluate(`(function(){
+      var t = document.getElementById('fusion').textContent;
+      return t.indexOf('Original: dkconnect/kinkxknow') >= 0 && t.indexOf('Inspiration: SCLeoX/sm-contract') >= 0 && t.indexOf('Inspiration: adhesivecheese/kinklist') >= 0 && t.indexOf('原版：') < 0 && t.indexOf('机制灵感：') < 0;
+    })()`));
+    await evaluate(`document.querySelector('.lang-switch [data-set-lang="zh"]').click()`);
+    await sleep(200);
 
     /* ================= 8b. 健壮性：损坏数据 / XSS / 跨档位 / 离线图标 ================= */
     console.log('\n[8b] 健壮性');

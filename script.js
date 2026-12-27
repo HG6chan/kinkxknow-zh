@@ -364,6 +364,12 @@ class StyleExplorer {
         if (this.shellReplaced) {
             card.innerHTML = this.shellHTML;
             this.shellReplaced = false;
+            // shellHTML 是页面初始（默认中文）的骨架，重新注入后要按当前语言补译一次
+            if (window.KXX) {
+                card.querySelectorAll('[data-i18n]').forEach((el) => {
+                    el.textContent = KXX.t(el.getAttribute('data-i18n'));
+                });
+            }
         }
         const L = this.ui();
         const q = this.questions[this.currentStep];
@@ -525,6 +531,9 @@ class StyleExplorer {
 
         const quoteOpen = lang === 'zh' ? '「' : '“';
         const quoteClose = lang === 'zh' ? '」' : '”';
+        // 这两个按钮文案此前误取 UI 里不存在的键，页面上会直接显示 undefined
+        const toChecklistLabel = window.KXX ? KXX.t('calc.toChecklist') : '带着结果去勾选偏好';
+        const toHistoryLabel = window.KXX ? KXX.t('calc.toHistory') : '查看历史档案';
         card.innerHTML = `
             <div class="flex flex-col items-center text-center gap-6 fade-in">
                 <div class="flex items-center gap-3">${modeBadge}<span id="mode-tag" class="text-white/35 text-[10px] tracking-[0.2em] uppercase"></span></div>
@@ -571,10 +580,10 @@ class StyleExplorer {
 
                 <div class="w-full mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
                     <button id="to-checklist-btn" type="button" class="px-8 py-4 bg-primary text-background-dark font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-gold-glow transition-all">
-                        ${L.toChecklist}
+                        ${toChecklistLabel}
                     </button>
                     <button id="to-history-btn" type="button" class="px-8 py-4 border border-neon-pink/60 text-neon-pink font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-neon-pink hover:text-background-dark transition-all">
-                        ${L.toHistory}
+                        ${toHistoryLabel}
                     </button>
                     <button id="retake-btn" type="button" class="px-8 py-4 border border-white/20 text-white/60 text-[10px] font-bold uppercase tracking-[0.2em] hover:border-primary hover:text-primary transition-all">
                         ${L.retake}
@@ -619,9 +628,11 @@ class StyleExplorer {
     }
 
     romanize(num) {
-        const map = { X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+        // 需覆盖深度版 72 题：补上 100/90/50/40，避免 70 被写成 XXXXXXX
+        const map = { C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+        let n = Math.max(0, Math.floor(Number(num) || 0));
         let res = '';
-        for (let i in map) { while (num >= map[i]) { res += i; num -= map[i]; } }
+        for (let i in map) { while (n >= map[i]) { res += i; n -= map[i]; } }
         return res;
     }
 }

@@ -105,6 +105,9 @@
             "about.fusion.p3": "分享码与长图都在浏览器本地生成，绝不会上传到第三方图床或服务器。",
             "about.fusion.p4": "仅面向 18 岁以上成年人；任何玩法都以知情同意（SSC / RACK）、安全词与事后照护为前提。",
             "about.fusion.repo": "开源仓库（非官方中文衍生版）",
+            "about.fusion.orig": "原版：dkconnect/kinkxknow",
+            "about.fusion.inspContract": "机制灵感：SCLeoX/sm-contract",
+            "about.fusion.inspKinklist": "机制灵感：adhesivecheese/kinklist",
 
             "common.close": "关闭",
             "common.cancel": "取消",
@@ -376,6 +379,9 @@
             "about.fusion.p3": "Share codes and images are generated locally in your browser and never uploaded to any third-party host or server.",
             "about.fusion.p4": "Adults 18+ only. Every practice rests on informed consent (SSC / RACK), safe words and aftercare.",
             "about.fusion.repo": "Source repository (unofficial Chinese derivative)",
+            "about.fusion.orig": "Original: dkconnect/kinkxknow",
+            "about.fusion.inspContract": "Inspiration: SCLeoX/sm-contract",
+            "about.fusion.inspKinklist": "Inspiration: adhesivecheese/kinklist",
 
             "common.close": "Close",
             "common.cancel": "Cancel",

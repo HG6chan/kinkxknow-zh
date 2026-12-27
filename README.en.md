@@ -102,7 +102,7 @@ Three dependency-free test suites ship with the repo:
 ```
 node tests/run-unit.js       # 34 checks: data integrity, rules, codec, export, stats
 node tests/check-static.js   # 18 checks: static checks, dead links, privacy/upload assertions
-node tests/e2e-browser.js    # 106 checks: headless Edge via CDP, real-browser end-to-end (screenshots)
+node tests/e2e-browser.js    # 112 checks: headless Edge via CDP, real-browser end-to-end (screenshots)
 ```
 
 The E2E suite starts a local static server, drives headless Edge through all pages (quiz 24/72, draft resume, checklist, compare, history, glossary, about), asserts **zero external upload requests and zero uncaught JS errors**, and writes screenshots to `tests/screenshots/` (git-ignored).
