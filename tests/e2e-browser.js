@@ -340,13 +340,13 @@ async function main() {
     await evaluate(`localStorage.removeItem('kxx_prefs_v1'); location.reload();`);
     await sleep(700);
     await waitFor(`window.checklistUI && document.querySelectorAll('#cat-list [data-cat]').length > 0`, 10000, '偏好清单初始化');
-    check('默认经典档：统计 299 条，DOM 渲染 299 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('299') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 299`), await evaluate(`document.getElementById('stats-text').textContent + ' / dom=' + document.querySelectorAll('#cat-list [data-item]').length`));
+    check('默认经典档：统计 332 条，DOM 渲染 332 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('332') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 332`), await evaluate(`document.getElementById('stats-text').textContent + ' / dom=' + document.querySelectorAll('#cat-list [data-item]').length`));
     await evaluate(`document.querySelector('#preset-pills [data-preset="deep"]').click()`);
     await sleep(300);
-    check('切换完整档：统计 445 条，DOM 渲染 445 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('445') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 445`), await evaluate(`document.getElementById('stats-text').textContent + ' / dom=' + document.querySelectorAll('#cat-list [data-item]').length`));
+    check('切换完整档：统计 619 条，DOM 渲染 619 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('619') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 619`), await evaluate(`document.getElementById('stats-text').textContent + ' / dom=' + document.querySelectorAll('#cat-list [data-item]').length`));
     await evaluate(`document.querySelector('#preset-pills [data-preset="quick"]').click()`);
     await sleep(250);
-    check('切换精简档：统计 61 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('61') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 61`));
+    check('切换精简档：统计 64 条', await evaluate(`document.getElementById('stats-text').textContent.indexOf('64') >= 0 && document.querySelectorAll('#cat-list [data-item]').length === 64`));
     await evaluate(`document.querySelector('#preset-pills [data-preset="deep"]').click()`);
     await sleep(300);
 
@@ -364,7 +364,7 @@ async function main() {
     check('单字段勾选 5 / 底线 1 生效并保存', await evaluate(`(function(){ var p = JSON.parse(localStorage.getItem('kxx_prefs_v1')); return p.answers[${JSON.stringify(ids.single)}] === 5 && p.answers[${JSON.stringify(ids.single2)}] === 1; })()`));
     check('双字段分别勾选 [5,4] 并保存', await evaluate(`(function(){ var p = JSON.parse(localStorage.getItem('kxx_prefs_v1')); var v = p.answers[${JSON.stringify(ids.two)}]; return Array.isArray(v) && v[0] === 5 && v[1] === 4; })()`));
     check('选中的按钮 aria-pressed=true', await evaluate(`document.querySelector('#cat-list [data-item="${ids.single}"] [data-field="0"][data-lv="5"]').getAttribute('aria-pressed') === 'true'`));
-    check('统计随勾选更新（已填 3 · 底线 1）', await evaluate(`(function(){ var s = document.getElementById('stats-text').textContent; return s.indexOf('3 / 445') >= 0 && s.indexOf('1') >= 0; })()`), await evaluate(`document.getElementById('stats-text').textContent`));
+    check('统计随勾选更新（已填 3 · 底线 1）', await evaluate(`(function(){ var s = document.getElementById('stats-text').textContent; return s.indexOf('3 / 619') >= 0 && s.indexOf('1') >= 0; })()`), await evaluate(`document.getElementById('stats-text').textContent`));
 
     // 整类底线 + 折叠 + 展开覆盖
     await evaluate(`document.querySelector('#cat-list [data-baseline="bondage"][data-blv="1"]').scrollIntoView()`);
@@ -433,7 +433,7 @@ async function main() {
     await sleep(400);
     check('搜索「绳缚」：条目数减少但非零，且命中的条目文本含关键词或分类名', await evaluate(`(function(){
       var rows = Array.prototype.slice.call(document.querySelectorAll('#cat-list [data-item]'));
-      if (rows.length === 0 || rows.length >= 445) return false;
+      if (rows.length === 0 || rows.length >= 619) return false;
       var kw = '绳缚'.toLowerCase();
       return rows.every(function(r){
         var it = checklistUI.data.itemById[r.getAttribute('data-item')];
@@ -444,20 +444,20 @@ async function main() {
     })()`), await evaluate(`'rows=' + document.querySelectorAll('#cat-list [data-item]').length`));
     await evaluate(`(function(){ var s=document.getElementById('search-input'); s.value=''; s.dispatchEvent(new Event('input',{bubbles:true})); })()`);
     await sleep(400);
-    check('清空搜索恢复 445 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 445`));
+    check('清空搜索恢复 619 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 619`));
     await evaluate(`document.querySelector('#filter-pills [data-filter="limit"]').click()`);
     await sleep(300);
     check('过滤「底线」仅显示 1 条底线与 bondage 继承条目（共 1 条显式 + 折叠类继承）', await evaluate(`(function(){
       var rows = Array.prototype.slice.call(document.querySelectorAll('#cat-list [data-item]'));
       var hasS2 = rows.some(function(r){ return r.getAttribute('data-item') === ${JSON.stringify(ids.single2)}; });
-      return hasS2 && rows.length >= 1 && rows.length < 445;
+      return hasS2 && rows.length >= 1 && rows.length < 619;
     })()`), await evaluate(`'rows=' + document.querySelectorAll('#cat-list [data-item]').length`));
     await evaluate(`document.querySelector('#filter-pills [data-filter="unset"]').click()`);
     await sleep(300);
     check('过滤「未填」不含已勾选条目', await evaluate(`!document.querySelector('#cat-list [data-item="${ids.single}"]') && document.querySelectorAll('#cat-list [data-item]').length > 0`));
     await evaluate(`document.querySelector('#filter-pills [data-filter="all"]').click()`);
     await sleep(300);
-    check('过滤切回「全部」恢复 445 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 445`));
+    check('过滤切回「全部」恢复 619 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 619`));
 
     // 收起/展开全部
     await evaluate(`document.getElementById('btn-collapse-all').click()`);
@@ -465,11 +465,11 @@ async function main() {
     check('全部收起：列表无条目行、每类显示展开按钮', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 0 && document.querySelectorAll('#cat-list [data-unfold]').length === document.querySelectorAll('#cat-list [data-cat]').length`));
     await evaluate(`document.getElementById('btn-expand-all').click()`);
     await sleep(300);
-    check('全部展开：恢复 445 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 445`));
+    check('全部展开：恢复 619 条', await evaluate(`document.querySelectorAll('#cat-list [data-item]').length === 619`));
 
     // 自定义分类面板
     await evaluate(`document.getElementById('btn-cats').click()`);
-    check('自定义分类面板打开并列出 31 个分类', await evaluate(`!document.getElementById('cats-panel').classList.contains('hidden') && document.querySelectorAll('#cats-panel-list [data-cat-toggle]').length === 31`));
+    check('自定义分类面板打开并列出 36 个分类', await evaluate(`!document.getElementById('cats-panel').classList.contains('hidden') && document.querySelectorAll('#cats-panel-list [data-cat-toggle]').length === 36`));
     await evaluate(`document.querySelector('#cats-panel-list [data-cat-toggle="bondage"]').click()`);
     await sleep(250);
     check('取消勾选分类：preset 变 custom，bondage 从列表移除', await evaluate(`checklistUI.prefs.preset === 'custom' && checklistUI.prefs.enabledCats.indexOf('bondage') < 0 && !document.getElementById('cat-bondage') && document.querySelector('#preset-pills [data-preset="custom"]').classList.contains('active')`));
@@ -588,7 +588,7 @@ async function main() {
     await waitFor(`window.compareUI && compareUI.result && !document.getElementById('compare-result').classList.contains('hidden')`, 12000, '对比自动载入 #b=');
     check('#b= 自动载入 B 并生成结果', await evaluate(`compareUI.result && compareUI.names.b === 'Bram' && compareUI.slotA && compareUI.slotA.kind === 'local'`));
     const counts = await evaluate(`compareUI.result.counts`);
-    check('四象限计数符合预期（conflict≥1 / negotiate≥1 / match≥1 / skip≥1 / unanswered 排除）', counts.conflict === 1 && counts.negotiate === 1 && counts.match === 1 && counts.skip === 1 && counts.unanswered === 445 - 4, JSON.stringify(counts));
+    check('四象限计数符合预期（conflict≥1 / negotiate≥1 / match≥1 / skip≥1 / unanswered 排除）', counts.conflict === 1 && counts.negotiate === 1 && counts.match === 1 && counts.skip === 1 && counts.unanswered === 619 - 4, JSON.stringify(counts));
     check('契合率 = match/(match+negotiate+conflict) = 33% 并显示在统计卡', await evaluate(`compareUI.result.matchRate === 33 && document.querySelector('#cmp-rate > div').textContent.trim() === '33%'`), await evaluate(`(document.getElementById('cmp-rate')||{textContent:'null'}).textContent + '|rate=' + (compareUI.result && compareUI.result.matchRate)`));
     check('双字段交叉配对：A[5,4] × B[4,5] → 双向契合，且行内同时列两组 A↔B', await evaluate(`(function(){
       var entry = compareUI.result.groups.match.filter(function(e){ return e.item.id === ${JSON.stringify(ids.two)}; })[0];
@@ -696,13 +696,13 @@ async function main() {
     /* ================= 7. 图鉴速查 ================= */
     console.log('\n[7] 性癖图鉴词条速查');
     await goto('understanding.html');
-    await waitFor(`window.glossaryUI && document.querySelectorAll('#gloss-list [data-gloss-item]').length === 445`, 10000, '词条速查渲染');
-    check('速查默认列出 445 条，计数文案正确', await evaluate(`document.getElementById('gloss-count').textContent.indexOf('445') >= 0`));
+    await waitFor(`window.glossaryUI && document.querySelectorAll('#gloss-list [data-gloss-item]').length === 619`, 10000, '词条速查渲染');
+    check('速查默认列出 619 条，计数文案正确', await evaluate(`document.getElementById('gloss-count').textContent.indexOf('619') >= 0`));
     await evaluate(`(function(){ var s=document.getElementById('gloss-search'); s.value='绳'; s.dispatchEvent(new Event('input',{bubbles:true})); })()`);
     await sleep(350);
     check('搜索「绳」过滤生效且结果均相关', await evaluate(`(function(){
       var rows = Array.prototype.slice.call(document.querySelectorAll('#gloss-list [data-gloss-item]'));
-      if (!rows.length || rows.length >= 445) return false;
+      if (!rows.length || rows.length >= 619) return false;
       var kw = '绳';
       return rows.every(function(r){
         var it = glossaryUI.data.itemById[r.getAttribute('data-gloss-item')];
@@ -771,12 +771,12 @@ async function main() {
     check('损坏的本地数据：对比页仍可初始化（快照列表回退为空）', await evaluate(`!!window.compareUI && document.getElementById('a-source').options.length === 2`));
     await goto('kinklist.html');
     await sleep(500);
-    check('损坏的本地数据：清单页回退默认经典档（29 类，纯 tier3 分类不显示）', await evaluate(`!!window.checklistUI && checklistUI.prefs.preset === 'classic' && document.querySelectorAll('#cat-list [data-cat]').length === 29 && !document.getElementById('cat-electricity') && !document.getElementById('cat-edge')`));
+    check('损坏的本地数据：清单页回退默认经典档（30 类，纯 tier3 分类不显示）', await evaluate(`!!window.checklistUI && checklistUI.prefs.preset === 'classic' && document.querySelectorAll('#cat-list [data-cat]').length === 30 && !document.getElementById('cat-electricity') && !document.getElementById('cat-edge')`));
     await goto('calculator.html');
     await sleep(500);
     check('损坏的本地数据：测评页回到经典第 1 题', await evaluate(`!!window.styleExplorer && styleExplorer.mode === 'classic' && styleExplorer.currentStep === 0 && document.getElementById('q-text').textContent.length > 0`));
 
-    // 跨档位对比：一方精简 61、一方完整 445
+    // 跨档位对比：一方精简 64、一方完整 619
     await goto('kinklist.html');
     await waitFor(`window.checklistUI && document.querySelectorAll('#cat-list [data-cat]').length > 0`, 10000, '清单页重建');
     const crossSetup = await evaluate(`(function(){
@@ -794,7 +794,7 @@ async function main() {
     await cdp.send('Page.navigate', { url: BASE + '/compare.html#b=' + encodeURIComponent(crossSetup.code) });
     await sleep(700);
     await waitFor(`window.compareUI && compareUI.result`, 10000, '跨档位对比结果');
-    check('跨档位对比（精简 61 vs 完整 445）：档位外条目按未填，契合率 50%', await evaluate(`(function(){ var c = compareUI.result.counts; return ${crossSetup.total} === 61 && c.match === 1 && c.conflict === 1 && c.unanswered === 61 - 2 + (445 - 61) && compareUI.result.matchRate === 50; })()`), await evaluate(`JSON.stringify(compareUI.result.counts) + '|' + compareUI.result.matchRate`));
+    check('跨档位对比（精简 64 vs 完整 619）：档位外条目按未填，契合率 50%', await evaluate(`(function(){ var c = compareUI.result.counts; return ${crossSetup.total} === 64 && c.match === 1 && c.conflict === 1 && c.unanswered === 64 - 2 + (619 - 64) && compareUI.result.matchRate === 50; })()`), await evaluate(`JSON.stringify(compareUI.result.counts) + '|' + compareUI.result.matchRate`));
 
     // 全页面手机视口无横向溢出
     await setViewport(390, 844);

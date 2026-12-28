@@ -1,6 +1,6 @@
 /* KinkXKnow 偏好清单题库（中英双语）
  * 说明：参考了 SCLeoX/sm-contract 的「整体态度 + 子项、双角色视角」与 adhesivecheese/kinklist 的
- * 「六档勾选、分类清单」交互思路，全部条目与说明为 KinkXKnow 独立撰写，中英一一对应。
+ * 「六档勾选、分类清单」交互思路；并在扩充时吸收了 KinkXKnow 之外的 kinklist 与 sm-contract 条目，按本分类与 tier 重新归类，双语说明均为本项目独立改写，中英一一对应。
  * 仅面向 18 岁以上成年人；一切玩法以知情同意（SSC / RACK）为前提。
  * 层级 tier：1 = 精简必备，2 = 经典，3 = 完整（深度/重度）。
  */
@@ -628,6 +628,168 @@
         ['glasses', '眼镜配饰', 'Glasses', '眼镜或墨镜配饰。', 'Glasses or sunglasses as an accessory.', 'm', 3]
       ]]
   ];
+
+
+
+
+  /* ===== 融合扩充：吸收 adhesivecheese/kinklist 与 SCLeoX/sm-contract 的条目，按本分类与 tier 重新归类；双语说明为独立改写 ===== */
+  var MERGED_NEW_CATEGORIES = [
+    ["gender","配对与性别","Pairing & Gender",["自己","Self","对方","Partner"],"你希望以怎样的性别身份或组合进入关系。","Which gender identities or pairings you want in the dynamic.",["Dominant","Submissive","Pet"],[["male","男性","Male","以男性身份参与，或偏好男性对象。","Being or being with a male partner.","m",2],["female","女性","Female","以女性身份参与，或偏好女性对象。","Being or being with a female partner.","m",2],["fem_man","女性化男性","Feminine man","女性化、气质偏柔的男性。","A soft, feminine-presenting man.","m",2],["tomboy","男性化女性","Tomboy","举止或外貌偏中性、利落的女性。","A woman with a boyish or androgynous style.","m",3],["futa","扶她","Futanari","女性形体同时拥有两套生殖器。","A feminine body with both sets of genitals.","d",3],["trans_woman","跨性别女性","Trans woman","跨性别女性作为自己或对方。","A trans woman as self or partner.","m",2],["trans_man","跨性别男性","Trans man","跨性别男性作为自己或对方。","A trans man as self or partner.","m",2],["mf_pair","一男一女","One man & one woman","一男一女的二人组合。","A one-man, one-woman pairing.","m",2],["multi_men","多名男性","Multiple men","与两名或以上男性互动。","Playing with two or more men.","d",2],["multi_women","多名女性","Multiple women","与两名或以上女性互动。","Playing with two or more women.","d",2],["mixed_group","男女多人","Mixed group","男女都有的多人组合。","A group with both men and women.","d",2]]],
+    ["fantasy","虚构与超现实","Fantasy & Surreal",["自己","Self","对方","Partner"],"魔法、变形、体型变化与非人角色等超现实幻想。","Surreal fantasies: magic, transformation, body growth and non-human partners.",["Rigger","Brat","Dominant"],[["breast_growth","胸部增大","Breast growth","胸部变大，甚至大到不合常理。","A chest that grows, even to absurd proportions.","x",3],["genital_growth","阴茎与睾丸增大","Penile & testicular growth","阴茎和睾丸变得更大更夸张。","A penis and testicles that grow far beyond normal.","x",3],["cum_inflation_m","精液灌胀（轻 / 中）","Cum inflation (light)","被灌入大量精液让腹部微微鼓起。","Being filled with so much semen that the belly swells.","h",3],["cum_inflation_x","精液灌胀（重 / 极）","Cum inflation (extreme)","被灌入夸张数量的精液直到全身膨胀。","Filled with an impossible amount of semen until bloated all over.","x",3],["extreme_pregnancy","极端孕期","Extreme pregnancy","怀上数量或体积夸张到不合常理的胎儿。","Pregnant with an absurd number or size of offspring.","x",3],["forced_growth","强制增大","Forced growth","被迫承受身体某部位不受控地长大。","Forced to endure a body part growing out of control.","x",3],["furry","兽人","Furry","拟人化的动物角色。","Anthropomorphic animal characters.","d",3],["ghost","幽灵","Ghost","曾经活过、如今没有实体的存在。","A once-living being that now has no physical body.","d",3],["body_growth","体型增大","Body growth","通过魔法或药物让身体变大。","Growing larger through magic or drugs.","x",3],["hyper_muscle","超肌肉增长","Hyper muscle growth","肌肉膨胀到夸张甚至不可能的程度。","Muscles swelling to absurd, impossible size.","x",3],["inflation_m","灌气或灌液（轻 / 中）","Inflation (light)","被灌入气体或液体，腹部圆润鼓起。","Filled with air or liquid until the belly rounds out.","h",3],["inflation_x","灌气或灌液（重 / 极）","Inflation (extreme)","被灌入夸张量的气体或液体，膨胀到荒唐尺寸。","Filled with an impossible amount of air or liquid until hugely swollen.","x",3],["giant","巨物癖","Giant fetish","对巨大得离谱的对象有好感。","Attracted to impossibly huge partners.","d",3],["mage","施法者","Spellcaster","场景中出现会魔法或精神操控的一方。","A partner who wields magic or mind control.","d",3],["mpreg","男性怀孕","Mpreg","男性一方怀孕，或场景中有怀孕的男性。","A man becoming pregnant or appearing pregnant.","x",3],["tiny","微物癖","Micro fetish","对微小得不可能存在的对象有好感。","Attracted to impossibly tiny partners.","d",3],["multi_breast","多乳","Multi-breasts","对拥有多对胸部的对象有好感。","Attracted to partners with more than one pair of breasts.","x",3],["muscle_growth","肌肉增长","Muscle growth","用魔法或药物让肌肉更快更强。","Using magic or drugs to grow stronger muscles.","x",3],["nipple_insert","乳头插入","Nipple insertion","把手指、玩具或阴茎插入乳头。","Inserting a finger, toy or penis into a nipple.","x",3],["oviposition","产卵","Oviposition","从身体孔穴排出卵。","Laying eggs through a body opening.","x",3],["burst","爆裂","Bursting","因过度膨胀而炸开或承受爆裂。","Bursting or enduring a body bursting from overfill.","x",3],["controllable_penis","可控阴茎","Controllable penis","阴茎能自行扭动、盘绕或张合。","A penis that can move, coil or open on its own.","d",3],["rubber_body","橡胶或凝胶体质","Rubber & gel body","对象由乳胶、橡胶或凝胶构成。","A partner made of rubber, latex or gel.","d",3],["sentient_penis","有意识阴茎","Sentient penis","出现有自我意识、能独立活动的阴茎。","A penis with a mind of its own that moves by itself.","x",3],["shrink","体型缩小","Shrinking","身体变小，甚至只有一英尺左右。","Shrinking down to about a foot tall.","x",3],["tentacles","触手","Tentacles","有自主意识的触手同时插入多处。","Living tentacles filling several holes at once.","x",3],["transformation","变形","Transformation","身体在过程中发生剧烈改变。","A body radically changing shape during play.","x",3],["coils","缠绕","Coiling","被长尾、蛇身或其他长体紧紧盘绕束缚。","Being tightly wrapped by a tail, snake body or other long form.","d",3]],["本类均为虚构或超现实幻想，只适合在成年人之间作为想象与角色扮演，不涉及现实中的非同意行为。","These are fictional or surreal fantasies for consensual adult imagination only, never real-world non-consent."]],
+    ["vore","吞食与孕入","Vore & Impregnation",null,"被吞入、吸收或从体内孕入的超现实幻想。","Surreal fantasies of being swallowed, absorbed or drawn inside a body.",["Pet","Submissive","Brat"],[["absorb","吸收","Absorption","被吞入后与对方融为一体，或被体液溶解。","Merging with a predator or being dissolved by its fluids.","x",3],["alt_vore","另类吞食","Alternative vore","经口、生殖器、后穴之外的孔穴被吞入。","Being swallowed through an orifice other than mouth, genitals or anus.","x",3],["anal_vore","后穴吞食","Anal vore","被从后穴吞入体内。","Being swallowed in through the anus.","x",3],["penis_vore","阴茎吞食","Penis vore","被经由阴茎吞入，通常收进睾丸。","Being taken in through a penis, often into the testicles.","x",3],["digestion","消化","Digestion","猎物在体内被体液慢慢消化。","Prey being slowly digested inside the predator.","x",3],["expel","排出","Expulsion","被吞下、消化后再以排泄物形式排出。","Being swallowed, digested and expelled again.","x",3],["hard_vore","硬吞食","Hard vore","被咀嚼分块吞下，带着真实的肢体损伤。","Being chewed and swallowed in pieces with real damage.","x",3],["realistic_vore","拟真吞食","Realistic vore","按现实生理结构进行，通常偏硬吞食。","Vore that follows realistic anatomy, usually hard vore.","x",3],["soft_vore","软吞食","Soft vore","被整只吞下而几乎不受伤害。","Being swallowed whole with almost no harm.","x",3],["womb_vore","孕入","Womb vore","被经由阴道吞入子宫。","Being drawn in through the vagina into the womb.","x",3],["unreal_vore","不拟真吞食","Unrealistic vore","忽略现实生理结构，通常偏软吞食。","Vore that ignores realistic anatomy, usually soft.","x",3],["predator","吞食（捕食方）","Vore (predator)","在吞食或孕入情节中扮演吞入的一方。","Playing the one who swallows in a vore scene.","x",3],["prey","吞食（猎物）","Vore (prey)","在吞食情节中扮演被吞入的一方。","Playing the one swallowed in a vore scene.","x",3]],["纯幻想题材，现实中不可能发生；仅作为成年人之间合意的想象与角色扮演。","Pure fantasy that cannot happen in reality; consensual adult imagination and roleplay only."]],
+    ["waste","排尿、排便与呕吐","Urine, Scat & Vomit",null,"排尿、排便、呕吐、放屁与如厕控制等身体代谢玩法。","Bodily waste play: urine, scat, vomiting, gas and toilet control.",["Pet","Submissive","Dominant"],[["diaper","尿布","Diapers","穿着尿布并可能弄脏，常与幼态或羞辱搭配。","Wearing and using a diaper, often with little-space or humiliation.","h",3],["fart","放屁","Farting","把放屁或夸张的气流声响带进场景。","Bringing farts or exaggerated gas sounds into play.","d",3],["excess_scat","超量排便","Excess scat","排出或取得不合常理的大量粪便。","Unrealistically large amounts of feces.","x",3],["excess_urine","超量排尿","Excess urine","排出或取得不合常理的大量尿液。","Unrealistically large amounts of urine.","x",3],["urine_mark","尿液标记","Urine marking","尿在对方身上，用气味标示归属。","Urinating on someone as a marking of ownership.","h",3],["urine_enema","尿液灌肠","Urine enema","用尿液作为灌肠液体。","Using urine as an enema liquid.","x",3],["toilet_control","如厕控制","Toilet control","由对方决定何时、何地、如何排泄。","Someone else decides when and how you may relieve yourself.","h",3],["scat_torture","排便折磨","Scat torment","用粪便或排便行为折磨不愿参与的一方。","Tormenting someone with feces or forced defecation.","x",3],["soiled","弄脏（排便）","Soiling","在内裤或衣物里排便弄脏。","Soiling underwear or clothes with feces.","x",3],["wet","湿身（排尿）","Wetting","尿在衣物里，或让对方尿在穿着上。","Peeing in clothes or on someone dressed.","h",3],["eat_scat","吞粪","Scat eating","用口吞食对方的粪便。","Eating a partner's feces.","x",3],["drink_urine","吞尿 / 圣水","Drinking urine","用口吞下尿液，或把尿淋在身上。","Drinking urine, or being rained on with it.","x",3],["eat_vomit","吞呕吐物","Swallowing vomit","用口吞下呕吐物。","Swallowing vomit.","x",3],["vomit","呕吐玩法","Vomit play","把呕吐或被吐在身上纳入性情境。","Bringing vomiting or being vomited on into play.","x",3]],["涉及排泄物务必做好卫生防护、清洁及健康确认；任何一方不适立即停止。","With waste play, use strict hygiene and health precautions; stop immediately if anyone is uncomfortable."]],
+    ["torture","折磨与重度血腥","Torture & Bloodshed",["作为施加方","As giver","作为承受方","As receiver"],"重度疼痛、血腥、烧伤与身体改造等极限题材，全部为高风险幻想或重度实践。","Extreme themes: severe pain, blood, burns and body modification.",["Disciplinarian","Rigger","Dominant"],[["burning","烧灼","Burning","用高温物品在皮肤上制造灼烧感或灼伤。","Using high heat to create a burning sensation or burn.","x",3],["chest_torture","胸部折磨","Breast torture","对胸部或乳头施加长时间非性疼痛。","Prolonged non-sexual pain applied to the chest or nipples.","h",3],["genital_torture","生殖器折磨","Genital torture","对生殖器施加以疼痛为目的的刺激。","Stimulating the genitals purely to cause pain.","x",3],["non_sexual_pain","非性疼痛","Non-sexual pain","施加与性无关、也不带来快感的疼痛。","Pain given outside a sexual context and without pleasure.","h",3],["non_sexual_torment","非性折磨","Non-sexual torment","用非性手段长时间施加疼痛或精神施压。","Long, non-sexual infliction of pain or mental pressure.","x",3],["sexual_torture","性折磨","Sexual torture","带性意味的折磨或造成严重性层面伤害。","Torture with sexual meaning or serious sexual harm.","x",3],["impalement","贯穿","Impalement","物体从一个孔穴穿入、从另一处穿出。","An object entering one opening and exiting another.","x",3],["blood_drink","吞血","Blood drinking","用口吞下对方的血。","Drinking a partner's blood.","x",3],["mutilation","残损","Mutilation","切割、刺入或破坏身体造成不可逆损伤。","Cutting, piercing or damaging the body irreversibly.","x",3],["amputation","截除","Amputation","幻想去除身体某个部位。","Fantasy of removing a body part.","x",3],["castration","阉割","Castration","通过手术、药物或幻想让睾丸失效。","Surgery, drugs or fantasy to render the testicles ineffective.","x",3]],["本类多为高风险甚至可能造成永久伤害的项目，仅限充分知情同意的成年人；请先接受专业培训、做好无菌与急救准备。","Most items are high-risk and may cause permanent harm; for informed consenting adults only, with professional training, sterile equipment and first aid ready."]]
+  ];
+
+  var MERGED_ADDITIONS = {
+    body: [
+        ["circumcised","割礼包皮","Circumcised","偏爱环切过的阴茎。","Prefers a circumcised penis.","m",2],
+        ["uncircumcised","未割包皮","Uncircumcised","偏爱未环切、包皮完整的阴茎。","Prefers an uncircumcised penis.","m",2],
+        ["slender_fem","清瘦阴柔型","Slender feminine man","偏爱清瘦、线条柔和的女性化男性。","Attracted to a slender, softly feminine man.","m",3],
+        ["twins","双胞胎","Twins","对长相相同的双胞胎或双人组合有幻想。","Drawn to identical twins or look-alike pairs.","d",3],
+        ["very_heavy","极胖对象","Very heavy","偏爱体重远超常人的丰满对象。","Prefers a partner who is very heavy.","d",3],
+        ["very_thin","极瘦骨感","Very thin","偏爱异常瘦削、骨感的对象。","Prefers an extremely thin, bony build.","d",3],
+        ["very_muscular","极肌肉","Extremely muscular","偏爱肌肉发达得近乎夸张的对象。","Prefers an exaggeratedly muscular build.","d",3],
+        ["butt_size","臀部尺寸偏好","Butt size","对臀部的大小与形状有明确偏好。","Has a clear preference for butt size and shape.","m",3],
+        ["penis_size","阴茎尺寸偏好","Penis size","对阴茎的长度与粗细有明确偏好。","Has a clear preference for penis length and girth.","m",3],
+        ["testicle_size","睾丸尺寸偏好","Testicle size","对睾丸的大小与饱满度有偏好。","Has a preference for testicle size and fullness.","m",3],
+        ["smart","聪明机智","Sharp-witted","被聪明、机敏、会读空气的对象吸引。","Drawn to clever, quick and perceptive partners.","m",2],
+        ["age_gap","年龄差","Age gap","喜欢双方存在明显年龄差的组合（均为成年人）。","Likes a noticeable age gap between adults.","d",2],
+        ["interracial","跨族裔","Interracial","对不同族裔的伴侣有吸引力。","Attracted to partners of other ethnic backgrounds.","m",2],
+        ["pregnant","孕期身体","Pregnant body","对怀孕中的身体有特别的喜爱。","Especially drawn to a pregnant body.","d",3]
+    ],
+    vanilla: [
+        ["condom","安全套","Condom use","习惯或喜欢在插入时使用安全套。","Likes or prefers using condoms for penetration.","m",1],
+        ["self_play","自我取悦","Solo play","喜欢在对方观看或指令下自我刺激。","Enjoys self-stimulation while watched or instructed.","m",2],
+        ["ear_play","耳朵玩法","Ear play","吮吸、轻咬、吹气或低语，把耳朵当作敏感焦点。","Sucking, nibbling, breathing or whispering at the ears.","m",2],
+        ["striptease","脱衣舞","Striptease","慢慢脱去衣物，或欣赏对方为你脱衣。","Slowly undressing, or watching a partner strip.","m",2],
+        ["foot_play","足部玩法","Foot play","用脚或脚掌爱抚、摩擦甚至夹弄。","Using feet for caress, rubbing or a footjob.","m",2],
+        ["penile_frottage","阴茎相互摩擦","Penile frottage","两根阴茎相互贴磨取乐。","Rubbing two penises together for pleasure.","d",3],
+        ["gluteal_frottage","臀缝摩擦","Gluteal frottage","把阴茎夹在臀缝之间反复摩擦。","Sliding a penis between someone's buttocks.","d",3],
+        ["tribadism","女女磨蹭（剪刀式）","Tribadism","用外阴相互摩擦，常见为剪刀式体位。","Vulva-to-vulva rubbing, often in a scissor position.","d",3],
+        ["face_fuck","口部抽插","Face-fucking","扶住头部按节奏抽插口腔。","Holding the head and thrusting into the mouth.","h",3],
+        ["docking","包皮对接","Docking","把阴茎送入对方包皮内。","Positioning a penis inside a partner's foreskin.","d",3],
+        ["breeding","配种倾向","Breeding kink","以受孕或繁衍为主题的性幻想与互动。","Fantasies and play themed around impregnation.","h",3],
+        ["quick_finish","早泄偏好","Quick finish","喜欢对方很快就结束，带着急切与失控感。","Enjoys a partner finishing fast and losing control.","d",3],
+        ["contortion","柔术体态","Contortion","借高难度柔韧姿势获得刺激。","Using flexible, contorted poses for arousal.","d",3]
+    ],
+    bondage: [
+        ["improvised","即兴绑缚","Improvised bondage","用领带、丝袜等非专用物品临时束缚。","Restraining with everyday items like ties or stockings.","m",1],
+        ["plush_cuffs","毛绒拘束具","Plush cuffs","带软衬的拘束带，压迫感较轻。","Padded restraints that press gently on the skin.","m",1],
+        ["ebi","海老缚","Ebi tie","日式绳缚，将身体向前折弯成虾形。","A Japanese tie bending the body forward like a shrimp.","h",3],
+        ["reverse_ebi","逆海老缚","Reverse ebi tie","与海老缚相反，把身体向后折弯。","A Japanese tie bending the body backward.","h",3],
+        ["one_leg","片足缚","One-leg tie","单脚站立、另一腿被高高吊起。","Balancing on one leg with the other hoisted high.","h",3],
+        ["m_legs","M字开腿缚","M-legs tie","双腿向两侧打开固定成 M 字，羞耻感强烈。","Legs spread and tied open in an M shape.","h",3]
+    ],
+    toys: [
+        ["egg_vagina","阴道内跳蛋","Internal egg vibrator","把跳蛋放入阴道内持续震动。","An egg vibrator worn inside the vagina.","d",2],
+        ["egg_clit","阴蒂跳蛋","Clitoral egg vibrator","把跳蛋固定在阴蒂处持续刺激。","An egg vibrator fixed against the clitoris.","d",2],
+        ["egg_anal","后穴跳蛋","Anal egg vibrator","把跳蛋放入后穴内持续震动。","An egg vibrator worn inside the anus.","d",2],
+        ["egg_nipple","乳头跳蛋","Nipple vibrator","把小型震动器贴在乳头上。","A small vibrator placed on the nipples.","m",2],
+        ["egg_penis","阴茎跳蛋","Penile vibrator","把跳蛋贴在阴茎上震动。","An egg vibrator pressed against the penis.","d",2],
+        ["wand_vagina","阴道震动棒","Internal wand","把震动棒插入阴道使用。","A wand or massager inserted into the vagina.","d",2],
+        ["wand_anal","肛门震动棒","Anal wand","把震动棒插入后穴，可刺激前列腺。","A vibrator inserted anally, possibly for prostate play.","d",3],
+        ["anal_training","后穴扩张训练","Anal stretching","由小到大逐步适应更大的尺寸。","Slowly training the anus to take larger sizes.","d",2],
+        ["enema","灌肠","Enema","用温水或液体清洁、充盈肠道。","Filling the bowel with water or other liquids.","h",3]
+    ],
+    sensory: [
+        ["navel","肚脐玩法","Navel play","舔弄或刺激肚脐获得快感。","Licking or teasing the navel for pleasure.","m",3],
+        ["smoke","烟味与吸烟","Smoke & smoking","被烟味、雾气或吸烟的姿态唤起。","Aroused by smoke, its scent or the act of smoking.","d",3],
+        ["groin_scent","胯部嗅闻","Groin scent","迷恋胯部的气味与麝香感。","Drawn to the musk and scent of the groin.","d",3],
+        ["food_play","食物玩法","Food play","把奶油、巧克力等食物带进场景。","Bringing cream, chocolate or other food into play.","m",2],
+        ["unwashed","邋遢与不洁","Unwashed & messy","从汗湿、不修边幅的脏乱感中获得兴奋。","Excited by sweat, messiness or being unwashed.","d",3]
+    ],
+    impact: [
+        ["long_whip","常规长鞭","Single-tail whip","用细长鞭梢抽击，痛感集中而尖锐。","A single-tail whip concentrating sharp sting on one spot.","h",3]
+    ],
+    pain: [
+        ["nipple_pierce","乳头穿刺","Nipple piercing","用针刺穿乳头或乳房。","Piercing a nipple or breast with a needle.","x",3],
+        ["clit_pierce","阴蒂穿刺","Clitoral piercing","用针刺穿阴蒂部位。","Piercing the clitoris with a needle.","x",3],
+        ["labia_pierce","阴唇穿刺","Labia piercing","用针刺穿阴唇。","Piercing the labia with a needle.","x",3]
+    ],
+    electricity: [
+        ["shock_clit","阴蒂电击","Clitoral e-stim","用专用电极刺激阴蒂。","Using dedicated electrodes on the clitoris.","x",3],
+        ["shock_penis","阴茎电击","Penile e-stim","用专用电极刺激阴茎。","Using dedicated electrodes on the penis.","x",3],
+        ["shock_urethra","尿道电击","Urethral e-stim","将专用电极探入尿道刺激。","Using a dedicated electrode inside the urethra.","x",3]
+    ],
+    protocol: [
+        ["contest","调教竞赛","Training contest","比拼谁更会调教，或谁更能取悦主人。","Competing over who trains or pleases better.","d",3],
+        ["contact_limit","行动限制令","Contact restriction","由对方规定你可以和谁有怎样的身体接触。","Being told with whom and how you may have physical contact.","d",3]
+    ],
+    humiliation: [
+        ["cock_slap","阴茎拍打","Cock slapping","用阴茎拍打对方的脸或身体以羞辱。","Slapping a partner's face or body with a penis.","d",3],
+        ["forced_nude","强制裸体","Forced nudity","被迫全裸，或被迫在他人面前裸露。","Being made to strip or stay naked in front of others.","h",3],
+        ["extreme_hum","极端羞辱","Extreme humiliation","把羞辱推到濒临心理崩溃的强度。","Pushing humiliation to the edge of emotional collapse.","x",3]
+    ],
+    praise: [
+        ["worship_hips","臀部崇拜","Butt worship","毫不掩饰地赞美、亲吻与关注臀部。","Openly admiring, kissing and worshipping someone's butt.","m",2],
+        ["worship_genital","性器崇拜","Genital worship","以言语和口部动作崇拜生殖器。","Worshipping genitals with words and mouth.","m",2],
+        ["worship_chest","胸部与乳首崇拜","Chest & nipple worship","把注意力集中在胸部与乳首的赞美和舔吻上。","Focusing praise and kisses on chest and nipples.","m",2],
+        ["worship_muscle","肌肉崇拜","Muscle worship","欣赏、触摸并赞叹对方的肌肉线条。","Admiring, touching and praising a partner's muscles.","m",2],
+        ["worship_foreskin","包皮崇拜","Foreskin worship","对包皮特别关注并乐意用口照顾。","Special attention and oral devotion to the foreskin.","d",3]
+    ],
+    public: [
+        ["voyeur","窥视他人","Peeping at others","从偷看他人或看他人展示中获得快感。","Pleasure from secretly watching others or watching them show off.","d",3]
+    ],
+    pet: [
+        ["pony","小马扮演","Pony play","进入小马的角色，接受训练、牵行与装饰。","Taking the role of a pony with tack, training and leading.","h",3]
+    ],
+    roleplay: [
+        ["first_time","初体验扮演","First-time roleplay","扮演从未尝试过、第一次经历的模样。","Playing the nervous first-timer.","d",3],
+        ["kidnap","绑架扮演","Kidnap roleplay","在合意剧本中上演掳走与拘禁。","Consensual scripted abduction and captivity.","h",3],
+        ["gloryhole","隔板服务","Glory hole","隔着带孔的隔板为另一侧的人服务。","Serving someone through a partitioned wall with a hole.","h",3],
+        ["feminization","女性化调教","Feminization","借服装、妆容与举止让对方呈现女性化气质。","Dressing and styling a partner in feminine ways.","d",3],
+        ["caregiver","照护者与幼态（成年人）","Caregiver & little (adults)","成年人之间，一方以照护者姿态主导，另一方进入被照顾的幼态。","Between adults, one leads as caregiver while the other enters a cared-for little headspace.","d",3]
+    ],
+    edge: [
+        ["fist_anal","后穴拳交","Anal fisting","用手甚至前臂进入后穴。","Inserting a hand or forearm into the anus.","x",3],
+        ["fist_vaginal","阴道拳交","Vaginal fisting","用手进入阴道。","Inserting a hand into the vagina.","x",3],
+        ["double_pen","双重插入","Double penetration","用两个物体同时插入同一孔穴。","Two objects entering one orifice at once.","h",3],
+        ["triple_pen","三重以上插入","Triple+ penetration","三件或更多物体同时插入。","Three or more objects inserted at once.","x",3],
+        ["gape","后穴张开","Gaping","抽离后让后穴保持一段时间张开。","Leaving the anus open for a while after removal.","x",3],
+        ["prolapse","后穴脱垂","Prolapse","让后穴内壁黏膜翻出体外。","Letting anal tissue push out beyond the body.","x",3],
+        ["breast_smother","胸部闷压","Breast smothering","用胸部压住口鼻、限制呼吸。","Covering the mouth and nose with the chest.","x",3],
+        ["genital_smother","性器闷压","Genital smothering","用外阴或睾丸压住对方口鼻。","Pressing genitals over a partner's mouth and nose.","x",3],
+        ["penis_in_penis","阴茎互插","Penis-in-penis","把阴茎插入另一根阴茎并抽动。","Inserting one penis into another.","x",3],
+        ["sawhorse","三角木马","Triangular sawhorse","骑跨在三角木马上承受体重压迫。","Sitting on a triangular horse bearing your weight.","x",3],
+        ["exhaustion","性耗竭","Sexual exhaustion","在酸痛疲惫中仍被要求继续。","Being pushed to continue despite soreness and exhaustion.","x",3]
+    ],
+    fluids: [
+        ["bukkake","群体颜射","Bukkake","多人同时射在同一个人的脸部或身上。","Several people finishing on one person's face or body.","h",3],
+        ["semen_bath","精液浴","Semen bath","用大量精液涂抹身体甚至浸泡其中。","Covering or bathing in a large amount of semen.","x",3],
+        ["semen_enema","精液灌肠","Semen enema","用精液作为灌肠液体。","Using semen as an enema liquid.","x",3],
+        ["semen_mark","精液标记","Semen marking","留下精液痕迹作为所有权的标记。","Leaving semen behind as a mark of ownership.","h",3],
+        ["milking","榨精","Milking","用机械或手工持续刺激直到收集精液。","Collecting semen through prolonged manual or machine stimulation.","h",3],
+        ["cum_clothes","射在衣物上","Cum on clothes","射在衣物上，或穿着被射过的衣物。","Finishing on clothes and wearing them afterwards.","d",3],
+        ["excess_semen","过量精液","Excess semen","偏爱超乎常理的大量精液。","A preference for an unrealistically large amount of semen.","x",3],
+        ["cum_overflow","口鼻溢精","Cum overflow","量或力度大到从口鼻溢出。","So much or so forceful that it spills from mouth or nose.","x",3],
+        ["precum","过量前液","Excess precum","对大量、明显的前液有偏好。","Drawn to heavy, visible pre-cum.","d",3],
+        ["reuse","接续使用","Repeated use","未清理就被同一人或另一人再次插入。","Being used again without cleaning up.","h",3],
+        ["snowball","精液传递","Snowballing","口对口传递精液，或吻中喂回。","Passing semen mouth to mouth or in a kiss.","h",3],
+        ["lactation","泌乳玩法","Lactation play","对泌乳、吸吮乳汁感兴趣。","Interest in milk, sucking or inducing lactation.","d",3],
+        ["slime","混杂黏液","Slime & mess","在泥浆、黏液或大量液体中玩闹。","Play amid mud, slime or lots of slippery liquid.","d",3],
+        ["menstrual","经血","Menstrual blood","把经血或经期性爱纳入场景。","Bringing menstrual blood or period sex into play.","h",3]
+    ],
+    taboo: [
+        ["cuckold","绿帽情节","Cuckold","恋人被他人占有，自己旁观或知情。","A partner being taken by someone else while you watch or know.","h",3]
+    ]
+  };
+
+  (function mergeMerged() {
+    for (var mi = 0; mi < MERGED_NEW_CATEGORIES.length; mi++) RAW.push(MERGED_NEW_CATEGORIES[mi]);
+    Object.keys(MERGED_ADDITIONS).forEach(function (cid) {
+      var cat = null;
+      for (var i = 0; i < RAW.length; i++) { if (RAW[i][0] === cid) { cat = RAW[i]; break; } }
+      if (!cat) throw new Error('merge: unknown category ' + cid);
+      var have = {};
+      for (var j = 0; j < cat[7].length; j++) have[cat[7][j][0]] = true;
+      MERGED_ADDITIONS[cid].forEach(function (t) {
+        if (have[t[0]]) throw new Error('merge: duplicate item ' + cid + '.' + t[0]);
+        have[t[0]] = true;
+        cat[7].push(t);
+      });
+    });
+  })();
 
   function build() {
     var categories = [];

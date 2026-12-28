@@ -39,15 +39,15 @@ const se = global.styleExplorer;
 
 console.log('\n[1] 题库数据');
 
-ok('分类 31 个、条目 445 条', () => {
-  assert.strictEqual(data.categories.length, 31);
-  assert.strictEqual(data.items.length, 445);
+ok('分类 36 个、条目 619 条', () => {
+  assert.strictEqual(data.categories.length, 36);
+  assert.strictEqual(data.items.length, 619);
 });
 
 ok('条目 id 唯一且与 itemById 一致', () => {
   const seen = new Set();
   data.items.forEach(it => { assert(!seen.has(it.id), '重复 id: ' + it.id); seen.add(it.id); assert.strictEqual(data.itemById[it.id], it); });
-  assert.strictEqual(Object.keys(data.itemById).length, 445);
+  assert.strictEqual(Object.keys(data.itemById).length, 619);
 });
 
 ok('分类 id 唯一、分类条目数与 items 匹配', () => {
@@ -60,7 +60,7 @@ ok('分类 id 唯一、分类条目数与 items 匹配', () => {
     assert.strictEqual(c.items.length, data.items.filter(i => i.catId === c.id).length, c.id + ' 条目数不一致');
     c.items.forEach(i => assert.strictEqual(i.catId, c.id));
   });
-  assert.strictEqual(total, 445);
+  assert.strictEqual(total, 619);
   assert.strictEqual(data.categoryById.body.id, 'body');
 });
 
@@ -79,8 +79,8 @@ ok('每条目双语名称/说明非空，强度与层级合法', () => {
     }
     assert(c.name.zh && c.name.en && c.desc.zh && c.desc.en, '分类缺翻译: ' + c.id);
   });
-  assert.deepStrictEqual(tiers, { 1: 61, 2: 238, 3: 146 });
-  assert.strictEqual(tiers[1] + tiers[2] + tiers[3], 445);
+  assert.deepStrictEqual(tiers, { 1: 64, 2: 268, 3: 287 });
+  assert.strictEqual(tiers[1] + tiers[2] + tiers[3], 619);
 });
 
 ok('六档定义与预设完整', () => {
@@ -96,6 +96,28 @@ ok('带安全提示的分类含双语 safety', () => {
   const withSafety = data.categories.filter(c => c.safety);
   assert(withSafety.length >= 8, '安全提示分类太少: ' + withSafety.length);
   withSafety.forEach(c => assert(c.safety.zh && c.safety.en));
+});
+
+ok('融合扩充条目：英文无中文残留，新分类编号/档位/安全提示齐全', () => {
+  const cjk = /[\u4e00-\u9fff]/;
+  data.categories.forEach(c => {
+    assert(!cjk.test(c.name.en) && !cjk.test(c.desc.en), '分类英文含中文: ' + c.id);
+    if (c.safety) assert(!cjk.test(c.safety.en), 'safety 英文含中文: ' + c.id);
+    c.items.forEach(it => { assert(!cjk.test(it.name.en) && !cjk.test(it.desc.en), '条目英文含中文: ' + it.id); });
+  });
+  ['gender', 'fantasy', 'vore', 'waste', 'torture'].forEach(id => {
+    const c = data.categoryById[id];
+    assert(c, '缺新分类 ' + id);
+    assert(c.items.length >= 11, id + ' 条目过少');
+  });
+  ['fantasy', 'vore', 'waste', 'torture'].forEach(id => {
+    const c = data.categoryById[id];
+    assert(c.safety && c.safety.zh && c.safety.en, id + ' 缺安全提示');
+  });
+  assert.strictEqual(data.categoryById.fantasy.items.length, 28);
+  assert.strictEqual(data.itemById['bondage.ebi'].tier, 3);
+  assert.strictEqual(data.itemById['body.circumcised'].tier, 2);
+  assert.strictEqual(data.itemById['vanilla.condom'].tier, 1);
 });
 
 console.log('\n[2] 深度题与原型测评');
@@ -244,11 +266,11 @@ ok('整类底线折叠：未显式条目折叠，显式条目仍显示', () => {
   assert.strictEqual(R.isItemFolded(p, a), false);
 });
 
-ok('三档预设：精简 61 / 经典 299 / 完整 445', () => {
+ok('三档预设：精简 64 / 经典 332 / 完整 619', () => {
   ['quick', 'classic', 'deep'].forEach((preset, idx) => {
     const p = R.normalizePrefs(data, { preset });
     const st = R.countStats(data, p);
-    assert.strictEqual(st.total, [61, 299, 445][idx], preset + '=' + st.total);
+    assert.strictEqual(st.total, [64, 332, 619][idx], preset + '=' + st.total);
   });
 });
 
@@ -259,7 +281,7 @@ ok('自定义分类：启停切换并保持非空', () => {
   assert(!p.enabledCats.includes('bondage'));
   R.setCategoryEnabled(data, p, 'bondage', true);
   assert(p.enabledCats.includes('bondage'));
-  assert.strictEqual(p.enabledCats.length, 31);
+  assert.strictEqual(p.enabledCats.length, 36);
   // 顺序始终按 data.categories
   const order = data.categories.map(c => c.id).filter(id => p.enabledCats.includes(id));
   assert.deepStrictEqual(p.enabledCats, order);
@@ -280,7 +302,7 @@ ok('countStats 正确统计底线/最爱', () => {
   const b = data.categoryById.body.items[0];
   R.setItemField(data, p, b, 0, 1);
   const st = R.countStats(data, p);
-  assert.strictEqual(st.total, 445);
+  assert.strictEqual(st.total, 619);
   assert.strictEqual(st.favorites, 1);
   assert.strictEqual(st.limits, 1);
   assert(st.answered >= 1);
@@ -323,7 +345,7 @@ ok('单字段：冲突 / 契合 / 协商 / 跳过 / 未填 分组正确', () => 
   assert.strictEqual(r.counts.match, 1);
   assert.strictEqual(r.counts.negotiate, 1);
   assert.strictEqual(r.counts.skip, 1);
-  assert.strictEqual(r.counts.unanswered, 445 - 4);
+  assert.strictEqual(r.counts.unanswered, 619 - 4);
   assert.strictEqual(r.matchRate, 33); // 1 / (1+1+1)
 });
 
@@ -382,7 +404,7 @@ ok('整类基线参与对比：A 类基线 5，B 单条 1 → 该条 conflict；
 ok('契合率排除未填，只按 match/(match+negotiate+conflict)', () => {
   const A = basePrefs(), B = basePrefs();
   const r0 = R.compareProfiles(data, A, B);
-  assert.strictEqual(r0.counts.unanswered, 445);
+  assert.strictEqual(r0.counts.unanswered, 619);
   assert.strictEqual(r0.matchRate, 0);
   const singles = data.items.filter(i => data.categoryById[i.catId].fields.length !== 2);
   R.setItemField(data, A, singles[0], 0, 4); R.setItemField(data, B, singles[0], 0, 4); // match
@@ -391,7 +413,7 @@ ok('契合率排除未填，只按 match/(match+negotiate+conflict)', () => {
   R.setItemField(data, A, singles[3], 0, 4); // B 未填 → unanswered，不计入分母
   const r = R.compareProfiles(data, A, B);
   assert.strictEqual(r.matchRate, 33);
-  assert.strictEqual(r.counts.unanswered, 445 - 3);
+  assert.strictEqual(r.counts.unanswered, 619 - 3);
 });
 
 ok('分享码不泄露备注/昵称/原型，除非显式勾选', () => {
