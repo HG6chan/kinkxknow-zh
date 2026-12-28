@@ -730,22 +730,14 @@
       return '<button type="button" class="kxx-level !flex-none !px-1.5" data-baseline="' + cat.id + '" data-blv="' + lv + '" aria-pressed="' + (baseline === lv ? 'true' : 'false') + '" title="' + esc(name) + '" style="' + style + '">' + esc(name) + '</button>';
     }).join('');
 
-    var safetyHtml = '';
-    if (cat.safety) {
-      var stext = lang === 'en' ? cat.safety.en : cat.safety.zh;
-      safetyHtml = '<p class="mt-1 text-[11px] text-orange-300/75 leading-relaxed">⚠ ' + esc(t('und.gloss.safety')) + '：' + esc(stext) + '</p>';
-    }
-
     var head = '' +
       '<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 pb-3 border-b border-white/10">' +
         '<div class="min-w-0">' +
           '<div class="flex items-center gap-2 flex-wrap">' +
             '<h2 class="text-primary font-bold text-base md:text-lg tracking-wider">' + esc(cat.name[lang]) + '</h2>' +
             '<span class="text-white/30 text-[10px] tracking-wider">' + totalCount + '</span>' +
-            (cat.safety ? '<span class="text-orange-300/80 text-[10px] font-bold">⚠ ' + esc(t('und.gloss.safety')) + '</span>' : '') +
           '</div>' +
           '<p class="text-white/45 text-xs mt-1 leading-relaxed">' + esc(cat.desc ? cat.desc[lang] : '') + '</p>' +
-          safetyHtml +
         '</div>' +
         '<div class="flex items-center gap-2 shrink-0 flex-wrap" title="' + esc(t('kl.catInherit')) + '">' +
           '<span class="text-white/45 text-[10px] tracking-wider whitespace-nowrap">' + esc(t('kl.catOverall')) + '：</span>' +
