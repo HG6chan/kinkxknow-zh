@@ -19,8 +19,10 @@
   var FIELD_SHORT = {
     '作为支配方': '支配', '作为臣服方': '臣服', '作为施加方': '施加', '作为承受方': '承受',
     '给予': '给予', '接受': '接受', '自己': '自己', '对方': '对方', '作为主人': '主人', '作为宠物': '宠物',
+    '称呼对方': '称呼', '被对方称呼': '被称',
     'As dominant': 'Dom', 'As submissive': 'Sub', 'As giver': 'Give', 'As receiver': 'Recv',
-    'Giving': 'Give', 'Receiving': 'Recv', 'Self': 'Self', 'Partner': 'Partner', 'As owner': 'Owner', 'As pet': 'Pet'
+    'Giving': 'Give', 'Receiving': 'Recv', 'Self': 'Self', 'Partner': 'Partner', 'As owner': 'Owner', 'As pet': 'Pet',
+    'How I address': 'Address', "How I'm addressed": 'Called'
   };
   var GROUP_COLOR = { conflict: '#E5484D', negotiate: '#D4AF37', match: '#3DD68C', skip: '#7A8199' };
   var GROUP_LABEL = {
@@ -478,22 +480,59 @@
     return made.canvas;
   }
 
-  function download(canvas, filename) {
-    var dataUrl = canvas.toDataURL('image/png');
+  function triggerAnchor(url, filename) {
     var a = document.createElement('a');
-    a.href = dataUrl;
+    a.href = url;
     a.download = filename;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+  }
+
+  function download(canvas, filename) {
     var info = {
       filename: filename,
       width: canvas.width,
       height: canvas.height,
-      bytesApprox: Math.round(dataUrl.length * 0.75)
+      bytesApprox: 0,
+      method: '',
+      done: false
     };
     root.KXXExport.lastDownload = info;
+
+    function fallback() {
+      try {
+        var dataUrl = canvas.toDataURL('image/png');
+        info.bytesApprox = Math.round(dataUrl.length * 0.75);
+        info.method = 'dataurl';
+        triggerAnchor(dataUrl, filename);
+        info.done = true;
+      } catch (e) {
+        info.error = e && e.message ? e.message : String(e);
+      }
+    }
+
+    // 优先 toBlob + object URL：避免生成巨大的 base64 字符串，降低长图导出的内存峰值
+    if (typeof canvas.toBlob === 'function' && root.URL && typeof root.URL.createObjectURL === 'function') {
+      try {
+        canvas.toBlob(function (blob) {
+          try {
+            if (!blob) { fallback(); return; }
+            var url = root.URL.createObjectURL(blob);
+            info.bytesApprox = blob.size;
+            info.method = 'blob';
+            triggerAnchor(url, filename);
+            info.done = true;
+            setTimeout(function () { try { root.URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+          } catch (e) {
+            fallback();
+          }
+        }, 'image/png');
+        return info;
+      } catch (e) { /* 继续走 dataURL 兜底 */ }
+    }
+    fallback();
     return info;
   }
 

@@ -188,7 +188,13 @@
 
   P.fillNamesFromSlots = function () {
     var na = document.getElementById('a-name');
-    if (na && !na.value && this.slotA && this.slotA.name) na.value = this.slotA.name;
+    if (!na) return;
+    var auto = (this.slotA && this.slotA.name) || '';
+    // 只在输入框为空或仍是上次自动填入的名字时更新，避免覆盖用户手动输入
+    if (!na.value || na.value === this._autoNameA) {
+      na.value = auto;
+      this._autoNameA = auto;
+    }
   };
 
   P.bind = function () {
@@ -285,8 +291,9 @@
     var lb = this.levelInfo(p.b);
     var fa = p.aField ? (lang === 'en' ? p.aField.en : p.aField.zh) : '';
     var fb = p.bField ? (lang === 'en' ? p.bField.en : p.bField.zh) : '';
-    var aLabel = 'A' + (fa ? ' · ' + fa : '') + '：' + (lang === 'en' ? la.en : la.zh);
-    var bLabel = 'B' + (fb ? ' · ' + fb : '') + '：' + (lang === 'en' ? lb.en : lb.zh);
+    var sep = lang === 'en' ? ': ' : '：';
+    var aLabel = 'A' + (fa ? ' · ' + fa : '') + sep + (lang === 'en' ? la.en : la.zh);
+    var bLabel = 'B' + (fb ? ' · ' + fb : '') + sep + (lang === 'en' ? lb.en : lb.zh);
     return '<div class="flex items-center justify-end gap-2 flex-wrap text-xs">' +
       '<span class="px-2 py-0.5 rounded" style="color:' + la.color + ';background:' + hexA(la.color, 0.12) + ';border:1px solid ' + hexA(la.color, 0.45) + '">' + esc(aLabel) + '</span>' +
       '<span class="text-white/30">↔</span>' +
@@ -297,7 +304,8 @@
   P.rowHTML = function (entry, group, lang) {
     var cat = this.data.categoryById[entry.catId];
     var answered = entry.pairs.filter(function (p) { return p.result !== 'unanswered'; });
-    var pairs = answered.map(this.pairHTML.bind(this), this);
+    var self = this;
+    var pairs = answered.map(function (p) { return self.pairHTML(p, lang); });
     if (!pairs.length) pairs = ['<span class="text-white/30 text-xs">—</span>'];
     return '<div class="kxx-cmp-row flex flex-col md:flex-row md:items-center justify-between gap-2 px-4 py-3 border-b border-white/5 last:border-b-0" data-group="' + group + '" data-item="' + entry.item.id + '">' +
       '<div class="min-w-0">' +

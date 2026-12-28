@@ -57,6 +57,7 @@
       var b = ev.target.closest ? ev.target.closest('[data-del-history]') : null;
       if (!b) return;
       var id = b.getAttribute('data-del-history');
+      if (!window.confirm(self.t('past.confirmDelHistory'))) return;
       var list = KXXStore.read(KXXStore.KEYS.HISTORY, []).filter(function (h) { return h.id !== id; });
       KXXStore.write(KXXStore.KEYS.HISTORY, list);
       self.renderQuiz();
@@ -202,7 +203,7 @@
           '</div>' +
           '<span class="kxx-chip">' + esc(t('kl.preset.' + (prefs.preset === 'custom' ? 'custom' : prefs.preset))) + '</span>' +
         '</div>' +
-        '<p class="text-white/50 text-xs mt-2">' + esc(t('past.snap.progress')) + '：' + esc(self.tf('kl.stats', { a: st.answered, t: st.total, l: st.limits })) + '</p>' +
+        '<p class="text-white/50 text-xs mt-2">' + esc(t('past.snap.progress')) + (lang === 'en' ? ': ' : '：') + esc(self.tf('kl.stats', { a: st.answered, t: st.total, l: st.limits })) + '</p>' +
         '<div class="flex flex-wrap gap-2 mt-3">' +
           '<button type="button" class="kxx-btn kxx-btn-gold !py-1 !px-2.5 !text-[10px]" data-restore-snap="' + esc(s.id) + '">' + esc(t('past.snap.restore')) + '</button>' +
           '<button type="button" class="kxx-btn kxx-btn-pink !py-1 !px-2.5 !text-[10px]" data-compare-snap="' + esc(s.id) + '">' + esc(t('past.snap.compare')) + '</button>' +
@@ -248,6 +249,7 @@
   };
 
   P.deleteSnap = function (id) {
+    if (!window.confirm(this.t('past.confirmDelSnap'))) return;
     var list = this.getSnaps().filter(function (s) { return s.id !== id; });
     KXXStore.write(KXXStore.KEYS.SNAPS, list);
     this.renderSnaps();

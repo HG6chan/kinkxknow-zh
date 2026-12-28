@@ -4,6 +4,20 @@
 
   var ARCH_KEYS = ['Submissive', 'Brat', 'Little', 'Pet', 'Rope Bunny', 'Dominant', 'Nurturer', 'Master', 'Rigger', 'Caretaker', 'Disciplinarian'];
   var PRESET_KEYS = ['quick', 'classic', 'deep'];
+  // 去重合并后旧条目 id 的兼容映射：旧分享码、快照与本地答案中的旧 id 会折算到保留条目
+  // mode: same=同序复制；partner=单项映射到双字段的「对方 / 接受」侧；swap=双字段互换；max=取两字段较大值
+  var LEGACY_ITEM_ALIASES = {
+    'body.tattoo': { to: 'bodyart.tattoo', mode: 'partner' },
+    'pain.tattoo': { to: 'bodyart.tattoo', mode: 'swap' },
+    'body.piercing': { to: 'bodyart.piercing', mode: 'partner' },
+    'vanilla.squirting': { to: 'fluids.squirt', mode: 'partner' },
+    'digital.remote_toy': { to: 'toys.remote', mode: 'same' },
+    'humiliation.object': { to: 'dominance.objectify', mode: 'same' },
+    'language.negotiate': { to: 'meta.negotiate', mode: 'same' },
+    'language.debrief': { to: 'meta.debrief', mode: 'same' },
+    'language.count': { to: 'impact.counting', mode: 'same' },
+    'roles.teacher': { to: 'roleplay.teacher', mode: 'max' }
+  };
   var GROUP_PRIORITY = { unanswered: 0, skip: 1, match: 2, negotiate: 3, conflict: 4 };
   var GROUP_ORDER = ['conflict', 'negotiate', 'match', 'skip', 'unanswered'];
 
@@ -22,6 +36,20 @@
     return data.categories.filter(function (c) {
       return c.items.some(function (i) { return i.tier <= maxTier; });
     }).map(function (c) { return c.id; });
+  }
+
+  function aliasAnswer(data, item, mode, rawVal) {
+    var two = data.categoryById[item.catId].fields.length === 2;
+    var arr;
+    if (Array.isArray(rawVal)) arr = [cleanLevel(rawVal[0]), cleanLevel(rawVal[1])];
+    else { var x = cleanLevel(rawVal); arr = [x, 0]; }
+    if (!two) return Math.max(arr[0], arr[1]) || 0;
+    var out = [0, 0];
+    if (mode === 'swap') out = [arr[1], arr[0]];
+    else if (mode === 'partner') out = [0, arr[0]];
+    else if (mode === 'max') { var m = Math.max(arr[0], arr[1]); out = [m, 0]; }
+    else out = arr;
+    return (out[0] || out[1]) ? out : 0;
   }
 
   function normalizePrefs(data, raw) {
@@ -46,12 +74,16 @@
       archetype: (typeof raw.archetype === 'string' && ARCH_KEYS.indexOf(raw.archetype) >= 0) ? raw.archetype : '',
       updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0
     };
+    var aliasPending = [];
     if (raw.answers && typeof raw.answers === 'object') {
       Object.keys(raw.answers).forEach(function (id) {
         var item = data.itemById[id];
-        if (!item) return;
-        var two = data.categoryById[item.catId].fields.length === 2;
         var v = raw.answers[id];
+        if (!item) {
+          if (LEGACY_ITEM_ALIASES[id]) aliasPending.push({ alias: LEGACY_ITEM_ALIASES[id], v: v });
+          return;
+        }
+        var two = data.categoryById[item.catId].fields.length === 2;
         if (two) {
           if (!Array.isArray(v) || v.length !== 2) return;
           var a = cleanLevel(v[0]);
@@ -61,6 +93,12 @@
           var x = cleanLevel(v);
           if (x) prefs.answers[id] = x;
         }
+      });
+      aliasPending.forEach(function (entry) {
+        var target = data.itemById[entry.alias.to];
+        if (!target || prefs.answers[target.id] !== undefined) return;
+        var mapped = aliasAnswer(data, target, entry.alias.mode, entry.v);
+        if (mapped) prefs.answers[target.id] = mapped;
       });
     }
     if (raw.cat && typeof raw.cat === 'object') {
@@ -322,6 +360,7 @@
     GROUP_ORDER: GROUP_ORDER,
     GROUP_PRIORITY: GROUP_PRIORITY,
     ARCH_META: ARCH_META,
+    LEGACY_ITEM_ALIASES: LEGACY_ITEM_ALIASES,
     cleanLevel: cleanLevel,
     defaultEnabledCats: defaultEnabledCats,
     normalizePrefs: normalizePrefs,

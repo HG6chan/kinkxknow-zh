@@ -4,7 +4,7 @@
 
 # KINK X KNOW · Chinese Edition (with Fusion Extensions)
 
-**72-question archetype quiz (24 classic + 48 deep) · 11 archetypes · 41 categories / 849 bilingual checklist items · two-player compare · pure front-end · offline-capable**
+**72-question archetype quiz (24 classic + 48 deep) · 11 archetypes · 41 categories / 839 bilingual checklist items · two-player compare · pure front-end · offline-capable**
 
 [中文 README](README.md) · [Upstream original](https://github.com/dkconnect/kinkxknow) · [Live demo](https://kinkxknow.vercel.app)
 
@@ -30,9 +30,9 @@ A pure front-end BDSM self-assessment web app, expanded from "24 questions + glo
 |---|---|---|
 | **Home** | `index.html` | Six feature cards, all with local images |
 | **Archetype quiz** | `calculator.html` | Classic 24 questions (same scoring matrix as upstream) + Deep 72 questions (24 classic + 48 new, 5 dimensions × 11 archetypes). Auto-saved draft, resume bar, in-place retake |
-| **Preference checklist** | `kinklist.html` | 41 categories, 849 bilingual items, six preference levels, category-level baseline with per-item override, search / filter / collapse-expand, custom category selection, notes & safeword, share code, snapshots, PNG long-image export |
+| **Preference checklist** | `kinklist.html` | 41 categories, 839 bilingual items, six preference levels, category-level baseline with per-item override, search / filter / collapse-expand, custom category selection, notes & safeword, share code, snapshots, PNG long-image export |
 | **Two-player compare** | `compare.html` | Paste each other's share code and get a local report: red-line conflicts / negotiable / mutual match / not interested / unanswered, cross-pairing for two-field items, archetype pairing hint, PNG report export |
-| **Glossary** | `understanding.html` | The 4 original explainer cards + an 849-entry searchable glossary (filter by category, click to jump to the checklist item) |
+| **Glossary** | `understanding.html` | The 4 original explainer cards + an 839-entry searchable glossary (filter by category, click to jump to the checklist item) |
 | **History & backup** | `past.html` | Quiz history (last 20, with mode badges and expandable answers), snapshot management (restore / rename / send to compare / delete), JSON backup export & import, clear local data |
 | **About** | `about.html` | Manifesto, privacy notes, fusion notes, links to four repositories |
 
@@ -93,12 +93,19 @@ python -m http.server 8000
 - Option screen simplified: since the 18+ and consent notice is already shown at the start, the checklist no longer prints per-category safety notes or ⚠ badges; safety text remains in the data for reference elsewhere.
 - All new names and descriptions are independently written in Chinese and English (the 230 items live in the `ARCHIVE_NEW_CATEGORIES` / `ARCHIVE_ADDITIONS` blocks of `data/kinks-data.js`).
 
+### Round 4 — cross-category de-duplication & polish (849 → 839 items)
+
+- Merged 10 duplicate base items that appeared in more than one category (tattoos, piercings, squirting, remote toy, objectification, negotiation, debrief, counting, teacher roleplay) into the best-fitting canonical item with enriched descriptions; renamed one overlapping Chinese label to "眼神接触". The checklist is now **839 items** with no duplicate Chinese or English names.
+- Legacy item ids in old share codes, snapshots and local answers are remapped through `LEGACY_ITEM_ALIASES` (same-order copy, single-to-partner mapping, field swap, max), so deduplication loses no existing answers.
+- PNG export now uses `canvas.toBlob` + object URL with a `toDataURL` fallback to cut peak memory for the 800+ row long image; export badges also cover the Names & Titles fields.
+- Fixes: `#item=` now expands a category folded by a category-level limit; a successful `#k=` import clears the hash so a refresh cannot re-apply stale codes over later edits; the saved status is correct after reload; the copy button label resets after 1.5s; switching side A in Compare updates an auto-filled nickname without overwriting manual input; Compare rows in EN now render English field/level labels with an English colon; deleting quiz history or a snapshot asks for confirmation.
+
 ### Question banks
 
 | Bank | Size |
 |---|---|
 | Quiz | 24 classic (upstream, unchanged) + 48 deep extension = **72**; deep groups: Safety 8 / Structure 10 / Control 10 / Physical 14 / Edge 6 |
-| Checklist | **41 categories, 849 items** (bilingual), tiers 115 / 394 / 340 → presets Quick 115, Classic 509, Full 849 (445 original; 174 expanded from kinklist / sm-contract topics; 230 added from the archived Both Sides Choose compilation; all rewrites are original bilingual text) |
+| Checklist | **41 categories, 839 items** (bilingual), tiers 114 / 389 / 336 → presets Quick 114, Classic 503, Full 839 (435 original after removing 10 duplicates; 174 expanded from kinklist / sm-contract topics; 230 added from the archived Both Sides Choose compilation; all rewrites are original bilingual text) |
 
 Heavy or extreme items (breath play, blood, piercing, electricity, body modification, etc.) are grouped under Extreme & Edge Play, marked with an intensity level only, and contain **no how-to instructions**. The checklist selection screen shows no per-category safety pop-ups — the consent notice at the start is enough.
 
@@ -115,9 +122,9 @@ All data lives in your browser's `localStorage` keys (`kxx_prefs_v1`, `kxx_histo
 Three dependency-free test suites ship with the repo:
 
 ```
-node tests/run-unit.js       # 35 checks: data integrity, rules, codec, export, stats
+node tests/run-unit.js       # 36 checks: data integrity, rules, codec, export, stats
 node tests/check-static.js   # 18 checks: static checks, dead links, privacy/upload assertions
-node tests/e2e-browser.js    # 114 checks: headless Edge via CDP, real-browser end-to-end (screenshots)
+node tests/e2e-browser.js    # 118 checks: headless Edge via CDP, real-browser end-to-end (screenshots)
 ```
 
 The E2E suite starts a local static server, drives headless Edge through all pages (quiz 24/72, draft resume, checklist, compare, history, glossary, about), asserts **zero external upload requests and zero uncaught JS errors**, and writes screenshots to `tests/screenshots/` (git-ignored).
@@ -128,7 +135,7 @@ The E2E suite starts a local static server, drives headless Edge through all pag
 
 - Upstream: [dkconnect/kinkxknow](https://github.com/dkconnect/kinkxknow) by **Dibyanshu Kumar (Lucifer)**
 - Interaction ideas and some checklist topics: [SCLeoX/sm-contract](https://github.com/SCLeoX/sm-contract) (AGPL-3.0) and [adhesivecheese/kinklist](https://github.com/adhesivecheese/kinklist) — no code, UI or verbatim text copied; the 174 expanded items are re-categorised rewrites with original bilingual names and descriptions, kept in the `MERGED_NEW_CATEGORIES` / `MERGED_ADDITIONS` blocks of `data/kinks-data.js`; the third-round 230 items adapt themes from a local archive compilation with original bilingual names and descriptions, kept in the `ARCHIVE_NEW_CATEGORIES` / `ARCHIVE_ADDITIONS` blocks
-- New quiz questions, UI copy and the first 445 checklist items are original bilingual content created for this edition
+- New quiz questions, UI copy and the first 445 checklist items (435 after merging 10 cross-category duplicates; legacy ids stay compatible via `LEGACY_ITEM_ALIASES`) are original bilingual content created for this edition
 - Unofficial Chinese edition maintained by [@HG6chan](https://github.com/HG6chan), not reviewed or endorsed by the original author
 - Upstream ships no `LICENSE` file (its README says MIT), so this repo declares no separate license; upstream code and assets belong to the original author
 - Non-commercial use only. If the original author objects, please open an issue and it will be taken down immediately

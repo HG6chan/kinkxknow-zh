@@ -37,8 +37,8 @@
     this.collapsed = {};
     this.shareCode = '';
     this.lastExport = null;
-    this.lastSavedAt = 0;
     this.prefs = KXXRules.normalizePrefs(this.data, window.KXXStore ? KXXStore.read(KXXStore.KEYS.PREFS, null) : null);
+    this.lastSavedAt = this.prefs.updatedAt || 0;
     this.boot();
   }
 
@@ -92,6 +92,8 @@
         this.prefs = imported;
         this.savePrefs(true);
         this._pendingToast = this.tf('kl.importOk', { n: Object.keys(imported.answers).length });
+        // 导入成功后清掉 #k=，避免刷新页面时旧分享码再次覆盖后续修改
+        if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       } catch (e) { /* 忽略坏 hash */ }
     }
 
@@ -115,6 +117,9 @@
           this.prefs.preset = 'custom';
           this.savePrefs(true);
         }
+        // 跳转定位时强制展开该分类（即使整类被设为底线而折叠）
+        this.unfolded[jumpItem.catId] = true;
+        this.collapsed[jumpItem.catId] = false;
       }
     }
 
@@ -333,6 +338,8 @@
       self.copyText(self.shareCode).then(function (ok) {
         self.toast(ok ? self.t('kl.copied') : self.t('kl.importErr'));
         btnCopy.textContent = self.t('kl.copied');
+        clearTimeout(btnCopy._resetTimer);
+        btnCopy._resetTimer = setTimeout(function () { btnCopy.textContent = self.t('kl.copy'); }, 1500);
       });
     };
     var btnLink = document.getElementById('btn-copy-link');
@@ -740,7 +747,7 @@
           '<p class="text-white/45 text-xs mt-1 leading-relaxed">' + esc(cat.desc ? cat.desc[lang] : '') + '</p>' +
         '</div>' +
         '<div class="flex items-center gap-2 shrink-0 flex-wrap" title="' + esc(t('kl.catInherit')) + '">' +
-          '<span class="text-white/45 text-[10px] tracking-wider whitespace-nowrap">' + esc(t('kl.catOverall')) + '：</span>' +
+          '<span class="text-white/45 text-[10px] tracking-wider whitespace-nowrap">' + esc(t('kl.catOverall')) + (lang === 'en' ? ': ' : '：') + '</span>' +
           '<div class="flex gap-1">' + baselineBtns + '</div>' +
         '</div>' +
       '</div>' +
